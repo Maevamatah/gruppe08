@@ -1,0 +1,43 @@
+
+\section{Produktdaten}\label{section:productdaten}
+
+Hier sollen die Daten genannt werden, die im System verwendet werden.
+
+\newcounter{ld}\setcounter{ld}{10}
+
+\begin{description}[leftmargin=5em, style=sameline]
+	
+	\begin{lhp}{ld}{LD}{daten:benutzername}
+		\item [Name:] Benutzername*\footnote{``*'' bedeutet hier, dass die Daten in der Datenbank zu speichern sind}
+		\item [Fachliche Beschreibung:] Benutzername des Spielers
+		\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\end{lhp}
+
+    
+	\begin{lhp}{ld}{LD}{daten:passwort}
+		\item [Name:] Passwort*
+		\item [Fachliche Beschreibung:] Passwort des Spielers
+		\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\end{lhp}
+
+
+	\begin{lhp}{ld}{LD}{daten:Saved game states}
+		\item [Name:] Gespeicherte Spielstände(game states) und Splielräume
+		\item [Fachliche Beschreibung:] Gespeicherte Splielräume und Spielstände des Spielraums
+		\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\end{lhp}
+
+
+	\begin{lhp}{ld}{LD}{daten:Scores of games}
+		\item [Name:] Punkte
+		\item [Fachliche Beschreibung:] Berechnete Punkte und Gewinnpunkte der Stiche und Partie
+		\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\end{lhp}
+
+	\begin{lhp}{ld}{LD}{daten:Scores of playes}
+		\item [Name:] Scores
+		\item [Fachliche Beschreibung:] Berechneter Score von Spielern
+		\item [Relevante Systemfunktionen:] \ref{funk:bestenliste}
+	\end{lhp}
+    
+\end{description}

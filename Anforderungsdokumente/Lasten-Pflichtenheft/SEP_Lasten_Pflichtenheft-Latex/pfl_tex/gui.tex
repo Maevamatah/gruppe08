@@ -1,0 +1,246 @@
+
+\section{Bedienoberfläche}
+
+Hier sollen die Skizzen/Prototypen von Bedienoberflächen dargestellt werden, als auch die Zusammenhänge zwischen denen (wie gelingt man von einem zu dem anderen Fenster/Ansicht). Ein Beispiel für Bildereinbau in LaTeX ist die Abbildung~\ref{gui:zusammenhang}.
+
+\newcounter{gui}\setcounter{gui}{10}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/anmelden.png}
+	\caption{Das Anmeldefenster}
+	\label{gui:login}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:login}
+		\item[Name:] Anmelde-Interface
+		\item[Beschreibung:] Interface für Anmeldung
+		\item[Relevante Systemfunktionen:] \ref{funk:zugriff}
+		\item[Abbildungen:] \ref{gui:login}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/falsches_passwort.png}
+	\caption{Falsches Passwort beim Anmelden}
+	\label{gui:wrong-passwort}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:wrong-passwort}
+		\item[Name:] Falsches Passwort
+		\item[Beschreibung:] Interface im Fall eines falschen Passworts beim Anmelden
+		\item[Relevante Systemfunktionen:] \ref{funk:zugriff}
+		\item[Abbildungen:] \ref{gui:wrong-passwort}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/registrieren.png}
+	\caption{Das Fenster zur Registrierung}
+	\label{gui:register}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:register}
+		\item[Name:] Register-Interface
+		\item[Beschreibung:] Interface für die Registrierung
+		\item[Relevante Systemfunktionen:] \ref{funk:zugriff}
+		\item[Abbildungen:] \ref{gui:register}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/bereits_vorhandener_benutzername.png}
+	\caption{Bereits vorhandener Benutzername}
+	\label{gui:username-taken}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:username-taken}
+		\item[Name:] Bereits vorhandener Benutzername
+		\item[Beschreibung:] Interface im Fall eines bereits vergebenen Benutzernamens bei der Registrierung
+		\item[Relevante Systemfunktionen:] \ref{funk:zugriff}
+		\item[Abbildungen:] \ref{gui:username-taken}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/lobby.png}
+	\caption{Die Lobby}
+	\label{gui:lobby}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:lobby}
+		\item[Name:] Lobby-Interface
+		\item[Beschreibung:] Interface für die Lobby
+		\item[Relevante Systemfunktionen:] \ref{funk:spielverw}
+		\item[Abbildungen:] \ref{gui:lobby}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/profil_bearbeiten.png}
+	\caption{Das Fenster zum Bearbeiten des Profils}
+	\label{gui:edit-profile}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:edit-profile}
+		\item[Name:] Das Fenster zum Bearbeiten des Profils
+		\item[Beschreibung:] Erlaubt das Bearbeiten von Benutzername und Passwort
+		\item[Relevante Systemfunktionen:] \ref{funk:zugriff}
+		\item[Abbildungen:] \ref{gui:edit-profile}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/spielraum_erstellen.png}
+	\caption{Das Fenster zum Erstellen eines Spielraums}
+	\label{gui:create-room}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:create-room}
+		\item[Name:] Fenster zum Erstellen eines Spielraums
+		\item[Beschreibung:] Das Fenster zum Erstellen eines Spielraums in der Lobby
+		\item[Relevante Systemfunktionen:] \ref{funk:spielverw}
+		\item[Abbildungen:] \ref{gui:create-room}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/spielraum_info.png}
+	\caption{Die Spielraum Info}
+	\label{gui:room-info}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:room-info}
+		\item[Name:] Die Spielraum Info
+		\item[Beschreibung:] Zeigt alle Details und erweiterten Funktionen im Zusammenhang mit einem Spielraum
+		\item[Relevante Systemfunktionen:] \ref{funk:spielverw}
+		\item[Abbildungen:] \ref{gui:room-info}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/spielraum_bearbeiten.png}
+	\caption{Einen erstellten Spielraum bearbeiten}
+	\label{gui:edit-room}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:edit-room}
+		\item[Name:] Interface zum bearbeiten eines Spielraums
+		\item[Beschreibung:] Erlaubt das Bearbeiten eines Spielraums, welches bereits erstellt, aber noch nicht gestartet worden ist
+		\item[Relevante Systemfunktionen:] \ref{funk:spielverw}
+		\item[Abbildungen:] \ref{gui:edit-room}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/bestenliste.png}
+	\caption{Die Bestenliste}
+	\label{gui:leaderboard}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:leaderboard}
+		\item[Name:] Bestenliste
+		\item[Beschreibung:] Eine Raumübergreifende Bestenliste, sortiert nach gewonnenen Spielen
+		\item[Relevante Systemfunktionen:] \ref{funk:bestenliste}
+		\item[Abbildungen:] \ref{gui:leaderboard}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/angemeldete_spieler.png}
+	\caption{Eine Liste aller Spieler, die Online sind}
+	\label{gui:player-list}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:player-list}
+		\item[Name:] Liste angemeldeter Spieler
+		\item[Beschreibung:] Eine Liste aller Spieler, die Online sind.
+		\item[Relevante Systemfunktionen:] 
+		\item[Abbildungen:] \ref{gui:player-list}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/spielraum.png}
+	\caption{Ein Spielraum}
+	\label{gui:game}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:game}
+		\item[Name:] Ein Spielraum
+		\item[Beschreibung:] Der Spielraum, in dem der Großteil des Spiels abläuft
+		\item[Relevante Systemfunktionen:] \ref{funk:spielraum}
+		\item[Abbildungen:] \ref{gui:game}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/wertung.png}
+	\caption{Die Wertung}
+	\label{gui:score}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:score}
+		\item[Name:] Die Wertung
+		\item[Beschreibung:] Eine Übersicht über die gewonnen Punkte und Gewinnpunkte nach einer Runde
+		\item[Relevante Systemfunktionen:] \ref{funk:spielraum}
+		\item[Abbildungen:] \ref{gui:score}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/ergebnis.png}
+	\caption{Das Ergebnis}
+	\label{gui:result}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:result}
+		\item[Name:] Das Ergebnis
+		\item[Beschreibung:] Das Ergebnis der Spieler, nachdem das Spiel beendet worden ist
+		\item[Relevante Systemfunktionen:] \ref{funk:spielraum}
+		\item[Abbildungen:] \ref{gui:result}
+	\end{lhp}
+\end{description}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{SEP_Lasten_Pflichtenheft/img/übersicht.png}
+	\caption{Die Zusammenhänge zwischen GUI-Ansichten}
+	\label{gui:zusammenhang}
+\end{figure}
+
+\begin{description}[leftmargin=5em, style=sameline]	
+	\begin{lhp}{gui}{GUI}{gui:zusammenhang}
+		\item[Name:] Zusammenhänge
+		\item[Beschreibung:] Zusammenhänge zwischen GUI-Ansichten
+		\item[Relevante Systemfunktionen:] Alle
+		\item[Abbildungen:] \ref{gui:zusammenhang}
+	\end{lhp}
+\end{description}

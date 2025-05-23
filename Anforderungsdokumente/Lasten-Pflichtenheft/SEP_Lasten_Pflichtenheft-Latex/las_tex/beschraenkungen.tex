@@ -1,0 +1,109 @@
+\chapter{Projektbeschränkungen}
+
+\section{Beschränkungen}
+
+\newcounter{lb}\setcounter{lb}{10}
+
+\begin{description}[leftmargin=5em, style=sameline]
+	
+	\begin{lhp}{lb}{LB}{beschr:lehrbots}
+		\item [Name:] Selbstlehrende Bots
+		\item [Beschreibung:] Keine Selbstlehrfunktion von Bots wird implementiert.
+		\item [Motivation:] Die Funktionalität ist zu aufwändig zu implementieren und passt deshalb nicht in das Zeitbudget.
+		\item [Erfüllungskriterium:] Intelligenzalgorithmus von Bots ist so vorprogrammiert, dass sie Entscheidungen nur anhand des vorprogrammierten Wissens sowie des aktuellen Spielstands treffen, ohne dabei frühere Spiele zu berücksichtigen.
+	\end{lhp}
+	
+	\begin{lhp}{lb}{LB}{beschr:anwendungsbereich}
+		\item [Name:] Anwendungsbereich
+		\item [Beschreibung:] Das System ist ausschließlich für den privaten Bereich ausgelegt.
+		\item [Motivation:] Die Software ist nur für private Nutzung gedacht, nicht für öffentliche oder kommerzielle Zwecke.
+		\item [Erfüllungskriterium:] Die Anwendung verbleibt permanent auf privaten, nicht öffentlich zugänglichen Geräten.
+	\end{lhp}
+	
+		
+	\begin{lhp}{lb}{LB}{beschr:implsprache}
+		\item [Name:] Implementierungssprache
+		\item [Beschreibung:] Für die Implementierung ist ausschließlich Java 8 oder höher zu verwenden.
+		\item [Motivation:] Das optimiert die Betreuung vom SEP und koordiniert die Mitarbeit.
+		\item [Erfüllungskriterium:] Der gesamte Quellcode der Anwendung ist ausschließlich in Java der Version 8 oder höher geschrieben.
+	\end{lhp}
+	
+	\begin{lhp}{lb}{LB}{beschr:gui}
+		\item [Name:] GUI-Framework
+		\item [Beschreibung:] Die GUI ist mit JavaFX zu realisieren.
+		\item [Motivation:] Das optimiert die Betreuung vom SEP und koordiniert die Mitarbeit.
+		\item [Erfüllungskriterium:] Die GUI der Anwendung ist ausschließlich mit JavaFX implementiert.
+	\end{lhp}
+	
+	\begin{lhp}{lb}{LB}{beschr:gitlab}
+		\item [Name:] Gitlab
+		\item [Beschreibung:] Für die Entwicklung ist das vorgegebene GitLab-Repository zu verwenden.
+		\item [Motivation:] Das optimiert die Betreuung vom SEP und koordiniert die Mitarbeit.
+		\item [Erfüllungskriterium:] Das GitLab-Repository wird von allen Gruppenmitgliedern aktiv in der Entwicklung eingesetzt. Dies sollte auch in GitLab sichtbar sein.
+	\end{lhp}
+
+    \begin{lhp}{lb}{LB}{beschr:test}
+		\item [Name:] Test-Framework
+		\item [Beschreibung:] Die Tests sind mit JUnit 4 oder höher zu realisieren.
+		\item [Motivation:] Das optimiert die Betreuung vom SEP und koordiniert die Mitarbeit.
+		\item [Erfüllungskriterium:] Die Tests der Anwendung sind ausschließlich mit JUnit der Version 4 oder höher implementiert.
+	\end{lhp}
+	
+	
+\end{description}
+
+\section{Glossar}
+
+\begin{center}
+		\rowcolors{2}{Gray!15}{White}
+		\begin{longtable}{p{0.25\textwidth} p{0.25\textwidth} p{0.4\textwidth}}
+			\textbf{Deutsch} & \textbf{Englisch} & \textbf{Bedeutung} \\
+			\hline \hline \endhead
+			Bot & bot & Spieler, dessen Spielaktionen vom Computer entschieden und durchgeführt werden\\     
+ 			Lobby & lobby & Virtueller Raum zum Betreten eines Spielraums\\	
+			Spiel (Regelwerk) & game & Cosmic Eidex \\
+			Spieler & player & Teilnehmer am Spielgeschehen\\
+			Spielraum & game room & Virtueller Raum, in dem ein Spiel stattfindet\\
+			Zug & turn & Zustand in dem ein Spieler eine Spielaktion ausführen muss\\
+            Kartengeber & card dealer & Der Spieler, der zu Beginn der Partie die Karten ausgibt\\
+            Partie & round & Ein Durchgang des Spiels, in dem Gewinnpunkte erlangt werden können\\
+            Trumpf & trump & Eine Kartenfarbe, die alle anderen Farben schlägt\\
+            Stich & trick & Ein Stapel an Karten mit jeweils einer Karte von jedem Spieler\\
+            Gewinnpunkte & winning points & Punkte, die der Spieler nach jeder Partie erhält\\
+            Hand & hand & Die Karten, die ein Spieler im Spiel nutzen kann\\
+            GUI & GUI & Die Benutzeroberfläche der Anwendung.\\
+            HiWi & student assistant & Eine studentische Hilfskraft, die den Professor unterstützt\\
+            SEP & SEP & Das Software Entwicklungsprojekt, in dem die Anwendung entwickelt wird\\
+            SCI & SCI & Das Service-Center Informatik\\
+		\end{longtable}
+\end{center}
+
+\section{Relevante Fakten und Annahmen}
+
+Wichtige bekannte Fakten und getroffene Annahmen, die sich auf das Projekt direkt oder indirekt beziehen und dadurch auf die zukünftigen Implementierungsentscheidungen Effekt haben können.
+
+\newcounter{fa}\setcounter{fa}{10}
+
+\begin{description}[leftmargin=5em, style=sameline]
+	
+	\begin{lhp}{fa}{FA}{fa:fortentwicklung}
+		\item [Name:] Keine Fortentwicklung der App nach dem SEP.
+		\item [Beschreibung:] Nach Ende des SEP wird das Projekt nicht weiterentwickelt.
+		\item [Motivation:] Das Entwicklungsteam hat keine Lust darauf.
+	\end{lhp}
+	
+	\begin{lhp}{fa}{FA}{fa:recht}
+		\item [Name:] Keine Lizenzen für Spielartefakte.
+		\item [Beschreibung:] Weder die TU Kaiserslautern noch das Spielwerk + die Freizeit GmbH gewahren dem Entwicklungsteam die Rechte für die Spielartefakte.
+		\item [Motivation:] Rechtliche Vorsorge.
+	\end{lhp}
+	
+	\begin{lhp}{fa}{FA}{fa:recht-vergangenheit}
+		\item [Name:] Keine bekannten Nachteile von Verwendung von Spielartefakten.
+		\item [Beschreibung:] Es ist nicht bekannt, dass die SEP-Teilnehmer der letzten Jahre irgendwelche rechtlichen Probleme dadurch gehabt haben, dass sie die Spielartefakten vom Spielwerk + der Freizeit GmbH im Rahmen des SEP eingesetzt haben.
+		\item [Motivation:] Rechtliche Vorsorge.
+	\end{lhp}
+	
+	
+\end{description}
+

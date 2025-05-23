@@ -1,0 +1,96 @@
+\chapter{Systemtestfälle}
+
+Hier sollen verschiedene Szenarien beschrieben werden, mithilfe deren Sie später Systemtests ausführen und die erwarteten Ergebnisse darstellen.
+
+\newcounter{tf}\setcounter{tf}{10}
+
+\begin{description}[leftmargin=5em, style=sameline]
+
+\begin{lhp}{tf}{TF}{tests:registrieren}
+	\item [Name:] Spieler registrieren.
+	\item [Motivation:] Testet, ob die Registrierung korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Benutzername ist bereits vergeben} \\ $\implies$ Spieler wird per Pop-up darauf hingewiesen
+			\item \textit{Password unterschiedlich} \\ $\implies$ Spieler wird per Pop-up darauf hingewiesen
+			\item \textit{Alles korrekt} \\ $\implies$ Spieler wird in die Lobby bewegt
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:Register}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:anmelden}
+	\item [Name:] Spieler anmelden.
+	\item [Motivation:] Testet, ob die Anmeldung in das System korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Zugriffsdaten sind vorhanden und richtig} \\ $\implies$ Spieler wird in die Lobby bewegt.
+			\item \textit{Benutzername ist registriert, Passwort ist falsch} \\ $\implies$ Fehlermeldung wird angezeigt.
+			\item \textit{Benutzername ist nicht registriert} \\ $\implies$ Fehlermeldung wird angezeigt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:anmeld}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:abmelden}
+	\item [Name:] Spieler abmelden.
+	\item [Motivation:] Testet, ob die Abmeldung in das System korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Spieler ist angemeldet} \\ $\implies$ Spieler wird abgemeldet
+			\item \textit{Spieler ist bereits abgemeldet} \\ $\implies$ Fehlermeldung wird angezeigt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:logout}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:spieler_löschen}
+	\item [Name:] Spieler löschen.
+	\item [Motivation:] Testet, ob die Löschung aus dem System korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Spieler existiert} \\ $\implies$ Spieler wird gelöscht
+			\item \textit{Spieler existiert nicht} \\ $\implies$ Fehlermeldung wird angezeigt.
+			\item \textit{Spieler ist inmitten eines Spiels} \\ $\implies$ Fehlermeldung wird angezeigt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:deleteAccoint}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:raumerstellung}
+	\item [Name:] Spielraum erstellen.
+	\item [Motivation:] Testet, ob die die Erstellung eines Spielraums korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Alle Daten korrekt} \\ $\implies$ Spielraum wird erstellt und Spieler wird in Spielraum angemeldet.
+			\item \textit{Raumname existiert bereits} \\ $\implies$ Fehlermeldung wird angezeigt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielraum}
+	\item [Relevante Use Cases:] \ref{uc:raumerstellung}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:bestenliste}
+	\item [Name:] Bestenliste Anzeigen.
+	\item [Motivation:] Testet, ob das anzeigen der Bestenlist korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Spieler vorhanden} \\ $\implies$ Spieler werden in Bestenliste sortiert angezeigt
+			\item \textit{Keine Spieler vorhanden} \\ $\implies$ Leere list wird angezeigt
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:bestenliste}
+	\item [Relevante Use Cases:] \ref{uc:bestenliste}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:chat}
+	\item [Name:] Mit anderen Spielern chatten
+	\item [Motivation:] Testet, ob das Chatten mit anderen Spielern korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Leere Nachricht} \\ $\implies$ Nichts passiert
+			\item \textit{Nicht leere Nachricht} \\ $\implies$ Nachricht wird im Chat gepostet und ist für alle sichtbar
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:chat}
+	\item [Relevante Use Cases:] \ref{uc:chat}
+\end{lhp}
+
+\end{description}

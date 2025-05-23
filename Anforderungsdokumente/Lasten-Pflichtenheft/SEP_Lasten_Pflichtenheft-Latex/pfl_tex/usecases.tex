@@ -1,0 +1,245 @@
+\begin{figure}
+\centering	
+\includegraphics[width=0.9\textwidth]{SEP_Lasten_Pflichtenheft/img/Uc.png}
+\label{fig:sys}
+\caption{Beispiel für ein Systemgrenzendiagramm (Use Case Diagramm), das vor Abgabe anzupassen ist.}
+\end{figure}
+
+\section{Systemgrenze (Use Case Diagramm)}
+
+Die Systemgrenze wird in der Abbildung~\ref{fig:sys} dargestellt\footnote{Weitere Erklärungen und Spezifizierungen, die sich auf Abgrenzungen der Verantwortlichkeiten vom System und weiteren Akteuren/Systemen beziehen, können hier spezifiziert werden.}. 
+
+
+\section{Beschreibungen der Anwendungsfälle}
+
+Hinweis: Alle Systemfunktionen sind mit Anwendungsfällen zu decken! (Und dieser Hinweis ist zu löschen, wie auch der Beispielfall).
+
+\newcounter{uc}\setcounter{uc}{10}
+
+\begin{description}[leftmargin=5em, style=sameline]
+
+	\begin{lhp}{uc}{UC}{uc:Register}
+		\item [Name:] Registerieren
+		\item [Ziel:] Damit sich der Spieler anmelden kann. 
+		\item [Akteure:] Spieler
+		\item [Vorbedingungen] Kein belegter Nickname ist erlaubt.
+		\item [Eingabedaten:] Benutzername,Passwort~\ref{daten:benutzername}
+		\item [Beschreibung:] 	Spieler wählt einen Nickname und legt ein Passwort fest um sich später mit diesem Nickname und Passwort anmelden zu können.				
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Benutzername ist schon vergeben:} Das System zeigt eine Fehlermeldung an.
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Spieler kann sich anmelden.
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff}
+	\end{lhp}
+    
+
+
+
+    
+	\begin{lhp}{uc}{UC}{uc:login}
+		\item [Name:] Anmelden.
+		\item [Ziel:] Spieler meldet sich im System an und kann verschiedene Systemfunktionen anwenden.
+		\item [Akteure:] Spieler
+		\item [Vorbedingungen] Registerieren
+		\item [Eingabedaten:] Benutzername,Passwort~\ref{daten:benutzername}~\ref{daten:passwort}.
+		\item [Beschreibung:] Spieler meldet sich an und das System kontrolliert ob die Eingabedaten richtig sind.						
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Passwort oder Benutzername ist falsch:} Das System zeigt eine Fehlermeldung an, anstatt des Schrittes 2.
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Spieler ist in der Lobby.	
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff}
+	\end{lhp}
+
+
+
+
+
+	\begin{lhp}{uc}{UC}{uc:logout}
+		\item [Name:] Abmelden
+		\item [Ziel:] Spieler meldet sich ab.
+		\item [Akteure:] Spieler, System
+		\item [Vorbedingungen] Spieler ist angemeldet
+		\item [Eingabedaten:] Passwort~\ref{daten:benutzername}.
+		\item [Beschreibung:] Spieler meldet sich ab. Falls die Website für eine lange Zeit unbenutzt bleibt oder den Tab geschlossen wird, wird den Spieler automatisch von System abgemeldet.
+		\item [Ausnahmen:] \hfill keine.
+		\item [Ergebnisse und Outputdaten:] Spieler ist abgemeldet.
+		\item [Systemfunktionen:]  Zugriffsverwaltung \ref{funk:zugriff}.
+	\end{lhp}
+    
+
+
+
+
+    
+	\begin{lhp}{uc}{UC}{uc:deleteAccount}
+		\item [Name:] Spieler löschen.
+		\item [Ziel:] Spieler entfernt seine Daten aus dem System.
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist schon angemeldet.
+		\item [Eingabedaten:] Passwort~\ref{daten:passwort}.
+		\item [Beschreibung:] Spieler löscht das eigene Konto komplett.
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Passwort ist falsch:} Das System zeigt eine Fehlermeldung an..
+				\item[] \textit{Keine Löschung erwünscht:} Anstatt des Schrittes 4, schließt das System den Dialog.
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Das Konto von Spieler existiert nicht mehr und der Nickname ist frei.
+		\item [Systemfunktionen:]  Zugriffsverwaltung \ref{funk:zugriff}.
+	\end{lhp}
+
+
+
+
+
+
+        
+        \begin{lhp}{uc}{UC}{uc:raumerstellung}
+		\item [Name:]  Spielraum erstellen.
+		\item [Ziel:] Spieler erstellen, damit Spieler spielen können.
+		\item [Akteure:] System
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:] keine
+		\item [Beschreibung:] Das system erstellt den raum nach Wunsch und Anzahl der Online-Spielern.				
+		\item [Ausnahmen:] kein Spieler ist angemeldet oder es gibt kein Anfrage zum Spielen.
+		\item [Ergebnisse und Outputdaten:] Es gibt einen Spielraum und Spieler können beitreten.
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff} , Bestenliste\ref{funk:bestenliste}.
+	\end{lhp}
+        
+        \begin{lhp}{uc}{UC}{uc:raumlöschen}
+		\item [Name:] Raum löschen
+		\item [Ziel:] Spieler möchte die Rangliste sehen.
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:]keine
+		\item [Beschreibung:] 	 Spieler öffnet die Bestenliste.
+
+				
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Keine}
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Liste der Top-Spieler wird angezeigt.
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff} , Bestenliste\ref{funk:bestenliste}.
+	\end{lhp}
+
+        \begin{lhp}{uc}{UC}{uc:anmeld}
+		\item [Name:]  Chat mit anderen Speile
+		\item [Ziel:]Spieler kommuniziert mit anderen Spielern.
+
+
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:] Textnachricht
+		\item [Beschreibung:] 	Spieler schreibt eine Nachricht im Chat.
+
+				
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Nachricht zu lang → Fehlermeldung.}
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:]Nachricht wird im Chat angezeigt..
+		\item [Systemfunktionen:]  Chat\ref{funk:chat} .
+	\end{lhp}
+
+
+
+
+
+
+	\begin{lhp}{uc}{UC}{uc:anmeld}
+		\item [Name:] Spieler anmelden.
+		\item [Ziel:] Spieler meldet sich im System an.
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:] Benutzername,Passwort~\ref{daten:benutzername}~\ref{daten:passwort}.
+		\item [Beschreibung:] Spieler meldet sich an.							
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Passwort oder Benutzername ist falsch:} Das System zeigt eine Fehlermeldung an, anstatt des Schrittes 2.
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Spieler ist in der Lobby und sieht die Bestenliste.	
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff} , Bestenliste\ref{funk:bestenliste}.
+	\end{lhp}
+	
+	\begin{lhp}{uc}{UC}{uc:anmeld}
+		\item [Name:] Spieler löschen.
+		\item [Ziel:] Spieler entfernt seine Daten aus dem System.
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:] Passwort~\ref{daten:passwort}.
+		\item [Beschreibung:] Spieler löscht das eigene Konto komplett.
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Passwort ist falsch:} Das System zeigt eine Fehlermeldung an, anstatt des Schrittes 2.
+				\item[] \textit{Keine Löschung erwünscht:} Anstatt des Schrittes 4, schließt das System den Dialog.
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Spieler ist im Vorraum, Spielerkonto wurde gelöscht.	
+		\item [Systemfunktionen:]  Zugriffsverwaltung \ref{funk:zugriff}.
+	\end{lhp}
+        
+        \begin{lhp}{uc}{UC}{uc:anmeld}
+		\item [Name:]  Spielraum erstellen.
+		\item [Ziel:] Spieler meldet sich im System an.
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:] Benutzername,Passwort~\ref{daten:benutzername}~\ref{daten:passwort}.
+		\item [Beschreibung:] Spieler meldet sich an.							
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Passwort oder Benutzername ist falsch:} Das System zeigt eine Fehlermeldung an, anstatt des Schrittes 2.
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Spieler ist in der Lobby und sieht die Bestenliste.	
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff} , Bestenliste\ref{funk:bestenliste}.
+	\end{lhp}
+        
+        \begin{lhp}{uc}{UC}{uc:anmeld}
+		\item [Name:]  Bestenliste anzeigen.
+		\item [Ziel:] Spieler möchte die Rangliste sehen.
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:]keine
+		\item [Beschreibung:] 	 Spieler öffnet die Bestenliste.
+
+				
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Keine}
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:] Liste der Top-Spieler wird angezeigt.
+		\item [Systemfunktionen:]  Zugriffsverwaltung\ref{funk:zugriff} , Bestenliste\ref{funk:bestenliste}.
+	\end{lhp}
+
+        \begin{lhp}{uc}{UC}{uc:anmeld}
+		\item [Name:]  Chat mit anderen Speile
+		\item [Ziel:]Spieler kommuniziert mit anderen Spielern.
+
+
+		\item [Akteure:] Spieler.
+		\item [Vorbedingungen] Spieler ist im Vorraum.
+		\item [Eingabedaten:] Textnachricht
+		\item [Beschreibung:] 	Spieler schreibt eine Nachricht im Chat.
+
+				
+		\item [Ausnahmen:] \hfill
+			\begin{itemize} 
+				\item[] \textit{Nachricht zu lang → Fehlermeldung.}
+				
+			\end{itemize}
+		\item [Ergebnisse und Outputdaten:]Nachricht wird im Chat angezeigt..
+		\item [Systemfunktionen:]  Chat\ref{funk:chat} .
+	\end{lhp}
+
+
+
+
+
+\end{description}

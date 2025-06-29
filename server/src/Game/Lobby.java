@@ -1,0 +1,53 @@
+package Game;
+
+import Administration.User;
+import Game.Players.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Lobby {
+    private List<Room> rooms;
+    private Chat chat;
+
+    public Lobby() {
+        this.rooms = new ArrayList<>();
+        this.chat = new Chat();
+    }
+
+    public void createRoom(Room room) {
+        rooms.add(room);
+    }
+
+    public boolean deleteRoom(Room room) {
+        return rooms.remove(room);
+    }
+
+    public Room getRoomOfUser(User user) {
+        for(Room room : rooms) {
+            Player[] players = room.getPlayers();
+            for (Player player : players) {
+                if (player.getUser().getName().equals(user.getName())) {
+                    return room;
+                }
+            }
+        }
+        return null;
+    }
+
+    public List<Room> getRooms() {
+        return rooms;
+    }
+
+    public void setRooms(List<Room> rooms) {
+        this.rooms = rooms;
+    }
+
+    public Chat getChat() {
+        return chat;
+    }
+
+    public void setChat(Chat chat) {
+        this.chat = chat;
+    }
+}

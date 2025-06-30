@@ -6,19 +6,38 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
+    /**
+     * Array of available UI scene in the application.
+     */
     public static Scene[] scenes;
+    /**
+     * The current scene.
+     */
     public static Scene currentScene;
+    /**
+     * The main window of the JavaFX application
+     */
     private static Stage primaryStage;
 
+    /**
+     * constructor
+     */
     public Main() {
         scenes = new Scene[12];
         currentScene = null;
     }
-
+    /**
+     * The main method. Launches JavaFX application.
+     */
     public static void main(String[] args) {
         launch(args);
     }
 
+
+    /**
+     * JavaFX lifecycle method. Sets up the stage and initial scene.
+     * @param stage the primary JavaFX stage
+     */
     @Override
     public void start(Stage stage){
         scenes = new GameScenes.Scene[12];
@@ -39,6 +58,11 @@ public class Main extends Application {
         stage.show();
     }
 
+
+    /**
+     * Changes the current scene displayed in the primary stage based on the type of the scene.
+     * @param scene the new scene to display (must not be null)
+     */
     public static void changeScene(GameScenes.Scene scene) {
         currentScene = scene;
         javafx.scene.Scene fxScene = null;

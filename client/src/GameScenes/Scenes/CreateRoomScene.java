@@ -6,7 +6,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import mainapp.Main;
-
+/**
+ * UI scene that allows the user to create a new game room with optional bots and difficulty settings.
+ */
 public class CreateRoomScene implements Scene {
     private String name;
     private boolean botNr1;
@@ -15,7 +17,11 @@ public class CreateRoomScene implements Scene {
     private int botNr2Difficulty;
 
     private javafx.scene.Scene fxScene;
-
+    /**
+     * constructs the CreateRoomScene with all GUI components initialized.
+     * set up text fields, checkboxes, combo boxes, and buttons.
+     * wires botton actions to capture user input and change acenes.
+     */
     public CreateRoomScene(){
         this.name = "";
         this.botNr1 = false;
@@ -69,15 +75,21 @@ public class CreateRoomScene implements Scene {
             create();
         });
     }
-
+    /**
+     * Returns the JavaFX scene object used to render this screen.
+     * @return the JavaFX Scene object
+     */
     public javafx.scene.Scene getFxScene() {
         return fxScene;
     }
-
+    /**
+     * placeholder method for actually creating the game room.
+     */
     public void create(){
-        // TODO
     }
-
+    /**
+     * Returnsto the lobby scene without saving changes.
+     */
     public void cancel(){
         Main.changeScene(Main.scenes[2]);
     }

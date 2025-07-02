@@ -12,11 +12,20 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+
+/**
+ * Scene that shows the leaderboard with all players and their number of wins.
+ * Displays the data in a sortable table.
+ */
 public class LeaderboardScene implements Scene {
     private List<String> players;
     private List<Integer> wins;
     private javafx.scene.Scene fxScene;
 
+    /**
+     * Creates a leaderboard scene with placeholder test data.
+     * Real values comes later from the server.
+     */
     public LeaderboardScene() {
         this.players = new ArrayList<>();
         this.wins = new ArrayList<>();
@@ -34,6 +43,11 @@ public class LeaderboardScene implements Scene {
         buildScene();
     }
 
+
+    /**
+     * Constructs and lays out the scene UI.
+     * Sorts the players by win count and builds a table view.
+     */
     private void buildScene() {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(15));
@@ -75,7 +89,9 @@ public class LeaderboardScene implements Scene {
 
         fxScene = new javafx.scene.Scene(root, 400, 400);
     }
-
+    /**
+     * Helper class that represents a row in the leaderboard table.
+     */
     //helper functions für Tabelle
     public static class PlayerEntry {
         private final javafx.beans.property.SimpleStringProperty name;
@@ -102,15 +118,23 @@ public class LeaderboardScene implements Scene {
             return wins;
         }
     }
-
+    /**
+     * Returns the JavaFX Scene that render the leaderboard UI.
+     * @return the JavaFX scene
+     */
     public javafx.scene.Scene getFxScene() {
         return fxScene;
     }
 
+    /**
+     * Goes back to the lobby screen.
+     */
     public void cancel() {
         Main.changeScene(Main.scenes[2]);
     }
-
+    /**
+     * Placeholder for refreshing leaderboard data.
+     */
     public void retrieveData() {
 
     }

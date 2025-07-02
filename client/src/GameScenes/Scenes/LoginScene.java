@@ -6,6 +6,10 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import mainapp.Main;
 
+/**
+ * Scene that allows the user to log into the application.
+ * It includes username and password fields, and buttons for Login and Registration.
+ */
 public class LoginScene implements Scene {
 
     private String name;
@@ -13,6 +17,10 @@ public class LoginScene implements Scene {
 
     private final javafx.scene.Scene fxScene;
 
+    /**
+     * Constructs the login screen with input fields and buttons.
+     * Sets up action handlers for login and switching to registration.
+     */
     public LoginScene() {
         this.name = "";
         this.password = "";
@@ -49,10 +57,20 @@ public class LoginScene implements Scene {
         registerButton.setOnAction(e -> register());
     }
 
+    /**
+     * Returns the JavaFX scene to display this login interface.
+     * @return the login scene
+     */
     public javafx.scene.Scene getFxScene() {
         return fxScene;
     }
 
+    /**
+     * Checks login credentials.
+     * Currently hardcoded for testing purposes (admin/1234).
+     * If login is successful, navigates to the lobby scene.
+     * Otherwise, shows an error popup.
+     */
     public void login() {
         // login-test
         System.out.println("Login mit Benutzername: " + name + ", Passwort: " + password);
@@ -64,15 +82,26 @@ public class LoginScene implements Scene {
         }
     }
 
+    /**
+     * Switches to the registration scene.
+     */
     public void register() {
         Main.changeScene(Main.scenes[1]);
     }
 
+    /**
+     * Displays an error message popup.
+     * @param msg the message to show
+     */
     public void errorPopup(String msg) {
         Alert alert = new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK);
         alert.showAndWait();
     }
 
+    /**
+     * Called when this scene becomes active.
+     * Reserved for future use (e.g., resetting input fields).
+     */
     @Override
     public void retrieveData() {
         // TODO

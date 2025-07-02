@@ -9,11 +9,21 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import mainapp.Main;
 
+
+/**
+ * Scene for editing an existing game room.
+ * Allows the user to rename the room, manage players, add bots, and remove the room.
+ */
 public class EditRoomScene implements Scene {
     private String name;
     private String[] players;
     private javafx.scene.Scene fxScene;
 
+
+    /**
+     * Builds the constructor of editing a room.
+     * Includes room name input, player list, buttons to add/remove bots, and save/delete options.
+     */
     public EditRoomScene() {
         this.name = "";
         this.players = new String[3];
@@ -87,19 +97,30 @@ public class EditRoomScene implements Scene {
 
         fxScene = new javafx.scene.Scene(root, 450, 400);
     }
-
+    /**
+     * Returns the scene so it can be displayed in the main window.
+     * @return the JavaFX scene for editing the room
+     */
     public javafx.scene.Scene getScene() {
         return fxScene;
     }
 
+
+    /**
+     * Called when the user chooses to delete the room.
+     */
     public void deleteRoom() {
 
     }
-
+    /**
+     * Intended to handle logic for removing players.
+     */
     public void removePlayer() {
 
     }
-
+    /**
+     * Intended to handle logic for adding bots.
+     */
     public void addBot() {
 
     }
@@ -107,11 +128,16 @@ public class EditRoomScene implements Scene {
     public void sendData() {
 
     }
-
+    /**
+     * Cancels editing and goes back to the lobby.
+     */
     public void cancel() {
         Main.changeScene(Main.scenes[2]);
     }
-
+    /**
+     * Called when the scene is shown.
+     * Should refresh displayed data
+     */
     public void retrieveData() {
 
     }

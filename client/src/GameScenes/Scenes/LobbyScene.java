@@ -13,6 +13,11 @@ import mainapp.Main;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Scene shown after login where players can chat, browse rooms,
+ * and navigate to other sections of the app.
+ */
 public class LobbyScene implements Scene {
     private Chat chat;
     private List<String> rooms;
@@ -22,7 +27,9 @@ public class LobbyScene implements Scene {
     private javafx.scene.Scene fxScene;
     private TextArea chatArea;
 
-
+    /**
+     * Builds the entire lobby interface: chat, room list, and navigation buttons.
+     */
     public LobbyScene(){
         this.chat = new Chat();
         this.rooms = new ArrayList<>();
@@ -108,6 +115,9 @@ public class LobbyScene implements Scene {
         chatArea.setText(sb.toString());
     }
 
+    /**
+     * Helper class representing a room entry in the table.
+     */
     //helper function Räume
     public static class RoomEntry {
         private final javafx.beans.property.SimpleStringProperty name;
@@ -135,6 +145,10 @@ public class LobbyScene implements Scene {
             Main.changeScene(roomInfo);
         }
     }
+
+    /**
+     * the JavaFX scene for lobby interface.
+     */
 
     public javafx.scene.Scene getFxScene() {
         return fxScene;

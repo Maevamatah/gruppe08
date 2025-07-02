@@ -1,6 +1,6 @@
 package Player;
 /**
- * eepresents other players in the game from the player's perspective
+ * Represents other players in the game from the player's perspective
  * This class shows their hand size and also when they have played a card
  */
 public class Opponent extends Player {

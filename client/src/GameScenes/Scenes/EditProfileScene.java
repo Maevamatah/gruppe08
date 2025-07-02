@@ -18,7 +18,7 @@ public class EditProfileScene implements Scene {
 
     private javafx.scene.Scene fxScene;
     /**
-     * sets up the edit profile interface.
+     * Sets up the edit profile interface.
      * Includes input fields for name, password, and password confirmation,
      * save and cancel buttons.
      */
@@ -89,6 +89,10 @@ public class EditProfileScene implements Scene {
         Main.changeScene(Main.scenes[2]);
     }
 
+    /**
+     * Called when the scene is shown.
+     * It refreshs fields or pull in current data
+     */
     public void retrieveData() {
         //TODO
     }

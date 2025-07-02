@@ -18,9 +18,9 @@ public class CreateRoomScene implements Scene {
 
     private javafx.scene.Scene fxScene;
     /**
-     * constructs the CreateRoomScene with all GUI components initialized.
-     * set up text fields, checkboxes, combo boxes, and buttons.
-     * wires botton actions to capture user input and change acenes.
+     * Constructs the CreateRoomScene with all GUI components initialized
+     * set up text fields, checkboxes, combo boxes, and buttons
+     * wires botton actions to capture user input and change acenes
      */
     public CreateRoomScene(){
         this.name = "";
@@ -83,9 +83,10 @@ public class CreateRoomScene implements Scene {
         return fxScene;
     }
     /**
-     * placeholder method for actually creating the game room.
+     * Placeholder method for actually creating the game room.
      */
     public void create(){
+        // TODO
     }
     /**
      * Returnsto the lobby scene without saving changes.
@@ -94,6 +95,9 @@ public class CreateRoomScene implements Scene {
         Main.changeScene(Main.scenes[2]);
     }
 
+    /**
+     * Called when this scene becomes active to refresh any displayed data.
+     */
     @Override
     public void retrieveData() {}
 }

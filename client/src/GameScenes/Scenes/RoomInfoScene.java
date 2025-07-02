@@ -8,13 +8,22 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import mainapp.Main;
-
+/**
+ * This scene shows detailed information about a game room
+ * Players can view the room name, see who is inside, chat,
+ * and interact with room options like editing or starting the game.
+ */
 public class RoomInfoScene implements Scene {
     private Chat chat;
     private String[] players;
     private javafx.scene.Scene fxScene;
     private String name;
-
+    /**
+     * Sets up the UI to show room name, player list, chat, and action buttons.
+     * Some test data is used here temporarily to simulate real players.
+     *
+     * @param name The name of the room to display
+     */
     public RoomInfoScene(String name) {
         this.chat = new Chat();
         this.players = new String[]{"Elly", "Bot Nr. 1", null}; //test data
@@ -22,13 +31,13 @@ public class RoomInfoScene implements Scene {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
 
-
+        // Room title
         Label title = new Label("Spielraum Info");
         title.setFont(new Font(18));
         BorderPane.setAlignment(title, Pos.CENTER);
         root.setTop(title);
 
-
+        // Room and player info
         VBox center = new VBox(10);
 
         TextField roomName = new TextField(name); //test
@@ -36,6 +45,7 @@ public class RoomInfoScene implements Scene {
 
         HBox infoArea = new HBox(10);
 
+        // Chat area
 
         VBox playerBox = new VBox(5);
         Label playerTitle = new Label("Spieler");
@@ -82,7 +92,7 @@ public class RoomInfoScene implements Scene {
         center.getChildren().addAll(roomName, infoArea);
         root.setCenter(center);
 
-
+        // Buttons for room actions
         VBox buttonBox = new VBox(10);
         buttonBox.setAlignment(Pos.CENTER_RIGHT);
 
@@ -105,30 +115,54 @@ public class RoomInfoScene implements Scene {
         fxScene = new javafx.scene.Scene(root, 550, 400);
     }
 
+
+    /**
+     * Returns the JavaFX scene for rendering this view.
+     * @return the JavaFX Scene
+     */
     public javafx.scene.Scene getScene() {
         return fxScene;
     }
 
+
+
+    /**
+     * Called when the "Bearbeiten" (Edit) button is clicked.
+     * Switches to the EditRoomScene.
+     */
     public void edit() {
         Main.changeScene(Main.scenes[6]);
     }
-
+    /**
+     * Triggered when the user wants to enter the room.
+     * (Not implemented yet.)
+     */
     public void enter() {
 
     }
-
+    /**
+     * Triggered when the user wants to leave the room.
+     * (Not implemented yet.)
+     */
     public void leave() {
 
     }
-
+    /**
+     * Triggered when the user wants to start the game.
+     * (Not implemented yet.)
+     */
     public void start() {
 
     }
-
+    /**
+     * Goes back to the lobby scene.
+     */
     public void cancel() {
         Main.changeScene(Main.scenes[2]);
     }
-
+    /**
+     * Updates the room info from the server.
+     */
     public void retrieveData() {
 
     }

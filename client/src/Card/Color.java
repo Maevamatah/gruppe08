@@ -3,7 +3,7 @@ package Card;
  * enumerating card colors
  */
 public enum Color {
-    RoT,
+    ROT,
     GRUEN,
     SCHWARZ,
     GELB,

@@ -32,7 +32,7 @@ public class Player {
     /**
      *resets the trick count to zero
      */
-    public void emptyTrick() {
+    public void emptyTricks() {
         this.amountTricks = 0;
     }
 

@@ -20,7 +20,7 @@ public class Trick {
         }
     }
 
-    public int cardsAmount() {
+    public int getCardsAmount() {
         int amount = 0;
         for (Card card : cards) {
             if (card != null) {

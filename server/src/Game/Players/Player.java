@@ -23,8 +23,26 @@ public class Player {
         return tricks;
     }
 
+    public int getTricksAmount() {
+        int amount = 0;
+        for(Trick trick : tricks) {
+            if(trick != null) {
+                amount++;
+            }
+        }
+        return amount;
+    }
+
     public void setTricks(Trick[] tricks) {
         this.tricks = tricks;
+    }
+
+    public void addTrick(Trick trick) {
+        for(int i = 0; i < tricks.length; i++) {
+            if(tricks[i] == null) {
+                tricks[i] = trick;
+            }
+        }
     }
 
     public void emptyTricks() {
@@ -53,6 +71,10 @@ public class Player {
 
     public void setWinPoints(int winPoints) {
         this.winPoints = winPoints;
+    }
+
+    public void addWinPoints(int winPoints) {
+        this.winPoints += winPoints;
     }
 
     public User getUser() {

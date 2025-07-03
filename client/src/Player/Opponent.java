@@ -33,7 +33,7 @@ public class Opponent extends Player {
      * Indicate if opponent has played any card.
      * @return true if opponent pushed a card, false otherwise
      */
-    public boolean isPushedCard() {
+    public boolean hasPushedCard() {
         return pushedCard;
     }
     /**

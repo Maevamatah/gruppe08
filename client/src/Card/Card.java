@@ -10,7 +10,7 @@ public class Card {
      * @param value  value of  card(can not be null)
      * @param color  color of  card(can not be null)
      */
-    public void Card(Value value, Color color) {
+    public Card(Value value, Color color) {
         this.value = value;
         this.color = color;
     }

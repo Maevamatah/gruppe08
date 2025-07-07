@@ -1,0 +1,38 @@
+
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Aufgabe 5b – Exception-Hierarchie in Cosmic Eidex}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Beschreibung}
+Die folgende Abbildung zeigt die fachliche Exception-Hierarchie für das Spielprojekt \textit{Cosmic Eidex}.\\
+
+\noindent
+\textbf{SpielException} ist die Oberklasse aller spielbezogenen Fehler, darunter z.B.:
+\begin{itemize}
+  \item \textbf{LoginException}: Fehler bei Zugangsdaten oder Anmeldung
+  \item \textbf{RegelVerstoßException}: Spieler verstößt gegen eine Regel
+  \item \textbf{BotException}: Fehler im Verhalten des Bots
+  \item \textbf{VerbindungsException}: Netzwerkprobleme zwischen Client und Server
+  \item \textbf{GUIException}: Fehler bei der Darstellung
+  \item \textbf{SpielraumException}: Fehler beim Erstellen, Beitreten oder Löschen eines Spielraums
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{DC5F6081-A666-4F80-9D2E-21F12F929BF8.jpeg}
+  \caption{Klassendiagramm: Exception-Hierarchie}
+\end{figure}
+
+\end{document}

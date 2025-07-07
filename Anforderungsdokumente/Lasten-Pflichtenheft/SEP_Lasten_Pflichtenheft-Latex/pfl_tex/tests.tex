@@ -1,0 +1,278 @@
+\chapter{Systemtestfälle}
+
+Hier sollen verschiedene Szenarien beschrieben werden, mithilfe deren Sie später Systemtests ausführen und die erwarteten Ergebnisse darstellen.
+
+\newcounter{tf}\setcounter{tf}{10}
+
+\begin{description}[leftmargin=5em, style=sameline]
+
+\begin{lhp}{tf}{TF}{tests:validateRules}
+	\item [Name:] Spielregeln validieren.
+	\item [Motivation:] Testet, ob korrekt erkannt wird, ob die Spielregeln eingehalten werden.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Die Spielregeln wurden eingehalten} \\ $\implies$ Der Zug wird akzeptiert
+			\item \textit{Die Spielregeln wurden nicht eingehalten} \\ $\implies$ Der Zug wird nicht akzeptiert
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:validateRules}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:werte}
+	\item [Name:] Werte zählen und verteilen
+	\item [Motivation:] Testet, ob die Punkte korrekt verteilt werden, nachdem alle Stiche gespielt worden sind.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Ein normaler Trump} \\ $\implies$ Normale Punkterechnung wird verwendet.
+			\item \textit{Obenabe als Trumpf} \\ $\implies$ Die Obenabe Punkterechnung wird verwendet.
+            \item \textit{Undenufe als Trumpf} \\ $\implies$ Die Undenufe Punkterechnung wird verwendet.
+            \item \textit{Spieler hat keine Stiche gewonnen} \\ $\implies$ Der Spieler erhält nur die Punkte der gedrückten Karte.
+            \item \textit{Ein Spieler hat alle Stiche gewonnen} \\ $\implies$ Er erhält 2 Gewinnpunkte.
+            \item \textit{Ein Spieler hat mehr als 100 Punkte} \\ $\implies$ Die beiden anderen Spieler erhalten je ein Gewinnpunkt.
+            \item \textit{Kein Spieler hat mehr als 100 Punkte} \\ $\implies$ Die Spieler mit den meisten und wenigsten Punkten erhalten je ein Gewinnpunkt
+            \item \textit{Kein Spieler hat mehr als 100 Punkte, und zwei haben gleich viele Punkte} \\ $\implies$ Der dritte Spieler erhält 2 Gewinnpunkte.
+            \item \textit{Zwei Spieler erreichen auf einmal 7 Gewinnpunkte} \\ $\implies$ Der Spieler mit mehr Punkten bleibt auf 6 Gewinnpunkte, der andere fällt auf 5 Gewinnpunkte.
+            \item \textit{Zwei Spieler erreichen auf einmal 7 Gewinnpunkte mit gleichen Punktestand} \\ $\implies$ Beide Spieler bleiben auf 6 Gewinnpunkte
+            \item \textit{Alle Spieler haben 6 Gewinnpunkte und keiner schafft einen Match} \\ $\implies$ Der Spieler, der die Runde verliert, gewinnt das Spiel
+            \item \textit{Alle Spieler haben 6 Gewinnpunkte und einer schafft einen Match} \\ $\implies$ Der Spieler, mit dem Match gewinnt.
+            \item \textit{Ein Spieler erreicht 7 Gewinnpunkte} \\ $\implies$ Der Spieler gewinnt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:Werte}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:kartenMischen}
+	\item [Name:] Karten mischen
+	\item [Motivation:] Testet, ob die Karten korrekt gemischt werden.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Die Karten werden gemischt} \\ $\implies$ Alle Karten sind immer noch vorhanden, haben aber eine andere Reihenfolge als zuvor.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:KartenMischen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:abheben}
+	\item [Name:] Den Stapel abheben.
+	\item [Motivation:] Testet, korrekt abgehoben wird.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Stapel wird abgehoben} \\ $\implies$ Die Karten sind alle vorhanden und die Reihenfolge bleibt vorhanden, bis auf die einordnung der Karten, die abgehoben wurden.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:abheben}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:kartenVerteilen}
+	\item [Name:] Karten verteilen
+	\item [Motivation:] Testet, ob die Karten korrekt verteilt werden.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Die Karten werden verteilt} \\ $\implies$ Jeder Spieler erhält 12 Karten, wobei keine Karten dupliziert wird, oder verloren geht.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:KartenVerteilen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:spielen}
+	\item [Name:] Spielen
+	\item [Motivation:] Testet, ob der Spielablauf korrekt ist.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Spieler ist fertig} \\ $\implies$ Der nächste Spieler kommt an die Reihe
+            \item \textit{Der aktuelle Stich ist voll} \\ $\implies$ Der aktuelle Stich wird an den korrekten Spieler vergeben und ein neuer Stich wird begonnen.
+            \item \textit{Alle Stiche wurden vergeben} \\ $\implies$ Die Bewertung beginnt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:Spielen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:drücken}
+	\item [Name:] Eine Karte drücken
+	\item [Motivation:] Testet, ob eine Karte korrekt gedrückt wird.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Spieler drückt eine seiner Karten} \\ $\implies$ Die Karte wird aus seiner Hand entfernt und in die gedrückte Zone verlegt.
+            \item \textit{Der Spieler drückt eine Karten, die ihm nicht gehört} \\ $\implies$ Der Zug wird nicht akzeptiert.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:Drücken}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:ausspielen}
+	\item [Name:] Eine Karte ausspielen
+	\item [Motivation:] Testet, ob eine Karte korrekt ausgespielt wird.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Spieler spielt eine seiner Karten aus} \\ $\implies$ Die Karte wird aus seiner Hand entfernt und in den aktuellen Stich eingefügt.
+            \item \textit{Der Spieler spielt eine Karten aus, die ihm nicht gehört} \\ $\implies$ Der Zug wird nicht akzeptiert.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielverw}
+	\item [Relevante Use Cases:] \ref{uc:Ausspielen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:register}
+	\item [Name:] Registrieren
+	\item [Motivation:] Testet, ob die Registrierung korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Benutzername ist bereits vergeben} \\ $\implies$ Der Benutzer wird per Popup informiert.
+            \item \textit{Der Benutzername ist nicht vergeben} \\ $\implies$ Der Benutzer wird registriert und zur Lobby weitergeleitet.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:Register}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:nicknamePrüfen}
+	\item [Name:] Nickname prüfen
+	\item [Motivation:] Testet, ob die Überprüfung des Nicknamen korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Benutzername ist bereits vergeben} \\ $\implies$ Der Benutzer wird per Popup informiert.
+            \item \textit{Der Benutzername ist nicht vergeben} \\ $\implies$ Die akutelle Aktion wird durchgeführt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:NicknamePrüfen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:login}
+	\item [Name:] Anmelden
+	\item [Motivation:] Testet, ob die Anmeldung korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Benutzername oder Passwort sind nicht korrekt} \\ $\implies$ Der Benutzer wird per Popup informiert.
+            \item \textit{Der Benutzername und Passwort sind korrekt} \\ $\implies$ Der Benutzer wird angemeldet und zur Lobby weitergeleitet.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:login}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:anmeldedatenPrüfen}
+	\item [Name:] Anmeldedaten prüfen
+	\item [Motivation:] Testet, ob die Überprüfung der Anmeldedaten korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Benutzername oder Passwort sind nicht korrekt} \\ $\implies$ Der Benutzer wird per Popup informiert.
+            \item \textit{Der Benutzername und Passwort sind korrekt} \\ $\implies$ Der Benutzer wird angemeldet und zur Lobby weitergeleitet.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:AnmeldedatenPrüfen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:logout}
+	\item [Name:] Abmelden
+	\item [Motivation:] Testet, ob die Abmeldung korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Benutzer ist bereits abgemeldet} \\ $\implies$ Nicht passiert
+            \item \textit{Der Benutzer ist angemeldet} \\ $\implies$ Der Benutzer wird abgemeldet und auf den Anmeldebildschirm weitergeleitet
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:logout}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:deleteAccount}
+	\item [Name:] Spieler löschen
+	\item [Motivation:] Testet, ob die Löschung eines Spielers korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Das Passwort ist falsch} \\ $\implies$ Der Benutzer wird per Popup informiert.
+            \item \textit{Der Spieler existiert nicht} \\ $\implies$ Nichts passiert.
+            \item \textit{Der Spieler existiert und das Passwort ist richtig} Der Spieler wird aus dem System gelöscht.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:deleteAccount}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:beitreten}
+	\item [Name:] Spielraum beitrteten
+	\item [Motivation:] Testet, ob das Beitreten in einen Spielraum korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+			\item \textit{Der Spieler ist abgemeldet} \\ $\implies$ Nichts passiert.
+            \item \textit{Der Raum ist bereits voll} \\ $\implies$ Der Spieler wird über ein Popup informiert.
+            \item \textit{Der Spieler ist bereits in einem Raum} \\ $\implies$ Der Benutzer wird per Popup informiert.
+            \item \textit{Der Spieler ist angemeldet, in keinem Raum und der Raum hat Platz} \\ $\implies$ Der Spieler wird dem Raum hinzugefügt.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:beitreten}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:austreten}
+	\item [Name:] Spielraum verlassen
+	\item [Motivation:] Testet, ob das Verlassen aus einen Spielraum korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+            \item \textit{Der Spieler ist nicht im Raum} \\ $\implies$ Nichts passiert
+            \item \textit{Der Spieler ist im Raum} \\ $\implies$ Der Spieler wird aus dem Raum entfernt und wird zur Lobby weitergeleitet.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:zugriff}
+	\item [Relevante Use Cases:] \ref{uc:austreten}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:raumErstellung}
+	\item [Name:] Spielraum erstellen
+	\item [Motivation:] Testet, ob das Erstellen von einen Spielraum korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+            \item \textit{Der Spieler ist in einem Raum} \\ $\implies$ Der Spieler wird per Popup informiert.
+            \item \textit{Der Spieler ist in keinem Raum} \\ $\implies$ Der Raum wird erstellt und der Spieler wird dem Raum hinzugefügt.
+            \item \textit{Der Spieler ist abgemeldet} \\ $\implies$ Nichts passiert.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielraum}
+	\item [Relevante Use Cases:] \ref{uc:raumerstellung}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:raumLöschen}
+	\item [Name:] Spielraum löschen
+	\item [Motivation:] Testet, ob das Löschen von einen Spielraum korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+            \item \textit{Der Raum enthält noch Spieler} \\ $\implies$ Nichts passiert.
+            \item \textit{Der Raum ist leer} \\ $\implies$ Der Raum wird gelöscht.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:spielraum}
+	\item [Relevante Use Cases:] \ref{uc:raumlöschen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:bestenlistenErstellen}
+	\item [Name:] Bestenlisten erstellen
+	\item [Motivation:] Testet, ob das Erstellen der Bestenliste korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+            \item \textit{Keine Spieler im System} \\ $\implies$ Die Bestenliste ist leer.
+            \item \textit{Mehrere Spieler haben gleich viele Gewinne} \\ $\implies$ Die Spieler werden zufällig untereinander geordnet.
+            \item \textit{Spieler existieren im System} \\ $\implies$ Die Spieler werden in der Bestenliste nach Gewinnen sortiert aufgelistet.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:bestenliste}
+	\item [Relevante Use Cases:] \ref{uc:bestenlisteerstellen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:bestenlisteRufen}
+	\item [Name:] Bestenliste anzeigen
+	\item [Motivation:] Testet, ob das Anzeigen der Bestenliste korrekt verläuft.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+            \item \textit{Der angegebene Benutzer existiert nicht} \\ $\implies$ Der Spieler wird per Popup informiert.
+            \item \textit{Der angegebene Spieler existiert} \\ $\implies$ Der Rang und die Gewinnpunkte werden in der Bestenliste angezeigt.
+            \item \textit{Der Spieler ist abgemeldet} \\ $\implies$ Nichts passiert.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:bestenliste}
+	\item [Relevante Use Cases:] \ref{uc:bestenlisteRufen}
+\end{lhp}
+
+\begin{lhp}{tf}{TF}{tests:chat}
+	\item [Name:] Chatten mit anderen Spielern
+	\item [Motivation:] Testet, ob der Chat korrekt funktioniert.
+	\item [Sczenarien:] \hfill
+		\begin{enumerate}
+            \item \textit{Der Spieler ist abgemeldet} \\ $\implies$ Nichts passiert.
+            \item \textit{Die Nachricht ist zu lang} \\ $\implies$ Der Spieler wird per Popup informiert.
+            \item \textit{Die Nachricht enthält verbotene Inhalte} \\ $\implies$ Der Spieler wird per Popup informiert und Administratoren werden beanchrichtigt.
+            \item \textit{Der Spieler existiert nicht} \\ $\implies$ Nichts passiert.
+		\end{enumerate}
+	\item [Relevante Systemfunktionen:] \ref{funk:chat}
+	\item [Relevante Use Cases:] \ref{uc:Chat}
+\end{lhp}
+
+\end{description}

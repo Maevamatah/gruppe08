@@ -66,5 +66,27 @@ class LoginManagerTest {
         assertTrue(manager.logout("anyone")); // Stub method
     }
 
+    @Test
+    public void testLogoutSuccess() {
+        manager.register("leo", "pw");
+        manager.login("leo", "pw");
+        assertTrue(manager.logout("leo"));
+    }
+
+    @Test
+    public void testLogoutFailsForNotLoggedIn() {
+        assertFalse(manager.logout("nobody"));
+    }
+
+
+    @Test
+    public void testEditFailsIfNewNameExists() {
+        manager.register("ali", "pw1");
+        manager.register("omar", "pw2");
+        manager.login("ali", "pw1");
+        boolean result = manager.edit("ali", "omar", "newpass");
+        assertFalse(result);
+    }
+
 }
 

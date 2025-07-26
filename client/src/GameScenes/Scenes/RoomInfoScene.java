@@ -139,12 +139,15 @@ public class RoomInfoScene implements Scene {
      */
     public void enter() {
 
-    }
+
+        }
+
     /**
      * Triggered when the user wants to leave the room.
      * (Not implemented yet.)
      */
     public void leave() {
+
 
     }
     /**
@@ -154,6 +157,7 @@ public class RoomInfoScene implements Scene {
     public void start() {
 
     }
+
     /**
      * Goes back to the lobby scene.
      */
@@ -166,4 +170,5 @@ public class RoomInfoScene implements Scene {
     public void retrieveData() {
 
     }
+
 }

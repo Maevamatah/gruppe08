@@ -6,6 +6,7 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
+
     /**
      * Array of available UI scene in the application.
      */
@@ -49,6 +50,7 @@ public class Main extends Application {
         scenes[5] = new GameScenes.Scenes.RoomInfoScene(null);
         scenes[6] = new GameScenes.Scenes.EditRoomScene();
         scenes[7] = new GameScenes.Scenes.LeaderboardScene();
+        scenes[8] = new GameScenes.Scenes.CosmicEidexGameScene();
         currentScene = scenes[0];
 
 
@@ -90,6 +92,9 @@ public class Main extends Application {
         } else if (scene instanceof GameScenes.Scenes.LeaderboardScene leaderboardScene) {
             primaryStage.setScene(leaderboardScene.getFxScene());
             primaryStage.setTitle("Bestenliste");
+        } else if (scene instanceof GameScenes.Scenes.CosmicEidexGameScene cosmicEidexGameScene) {
+            primaryStage.setScene(cosmicEidexGameScene.getFxScene());
+            primaryStage.setTitle("Cosmic Eidex Game");
         }
     }
 

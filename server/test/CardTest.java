@@ -48,5 +48,30 @@ class CardTest {
                     new Card(null, Color.GELB);
                 });
     }
+    @Test
+    void testEqualsAndHashCode() {
+        Card c1 = new Card(Value.SIEBEN, Color.ROT);
+        Card c2 = new Card(Value.SIEBEN, Color.ROT);
+
+        assertEquals(c1, c2);
+        assertEquals(c1.hashCode(), c2.hashCode());
+    }
+
+    @Test
+    void testCardsWithSameColorDifferentValue() {
+        Card c1 = new Card(Value.ASS, Color.GRUEN);
+        Card c2 = new Card(Value.KOENIG, Color.GRUEN);
+
+        assertNotEquals(c1, c2);
+    }
+
+    @Test
+    void testCardsWithSameValueDifferentColor() {
+        Card c1 = new Card(Value.BUBE, Color.GELB);
+        Card c2 = new Card(Value.BUBE, Color.SCHWARZ);
+
+        assertNotEquals(c1, c2);
+    }
+
 
 }

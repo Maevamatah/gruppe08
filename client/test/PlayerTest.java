@@ -96,6 +96,20 @@ class PlayerTest {
         assertEquals("Jeder Spieler muss einen Name haben", exception.getMessage());
     }
 
+    @Test
+    public void testGetNameReturnsCorrectName() {
+        Player p = new Player("Rahaf");
+        assertEquals("Rahaf", p.getName());
+    }
+
+    @Test
+    public void testAddZeroWinPointsDoesNotChange() {
+        int before = player.getWinPoints();
+        player.addWinPoints(0);
+        assertEquals(before, player.getWinPoints());
+    }
+
+
 
 
 }

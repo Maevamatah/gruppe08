@@ -26,4 +26,27 @@ class ChatTest {
         assertTrue(log.contains("B"));
         assertFalse("B".equals(chat.getChatLog().get(0)));
     }
+    @Test
+    void testMessageWithAuthorStoredCorrectly() {
+        Chat chat = new Chat();
+        chat.addMessage("Elly", "Hallo");
+
+        List<String> log = chat.getChatLog();
+        assertEquals(1, log.size());
+        assertTrue(log.get(0).contains("Elly"));
+        assertTrue(log.get(0).contains("Hallo"));
+    }
+
+    @Test
+    void testMultipleMessagesWithAuthors() {
+        Chat chat = new Chat();
+        chat.addMessage("Elly", "Hi");
+        chat.addMessage("Bot", "Hallo");
+
+        List<String> log = chat.getChatLog();
+        assertEquals(2, log.size());
+        assertTrue(log.get(0).contains("Elly"));
+        assertTrue(log.get(1).contains("Bot"));
+    }
+
 }

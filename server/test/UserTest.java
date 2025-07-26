@@ -21,14 +21,14 @@ public class UserTest {
         user.setName("NewName");
 
         assertEquals("NewName", user.getName());
-        assertNotEquals("OldName",user.getName());
+        assertNotEquals("OldName", user.getName());
     }
 
     @Test
     public void testSetAndGetPassword() {
         User user = new User("Bob", "initialPass", 0);
         user.setPassword("updated");
-        assertNotEquals("initialPass",user.getPassword());
+        assertNotEquals("initialPass", user.getPassword());
         assertEquals("updated", user.getPassword());
     }
 
@@ -68,3 +68,14 @@ public class UserTest {
         assertEquals("", user.getPassword());
     }
 }
+
+    /*
+
+    public void setWins(int wins) {
+        if (wins < 0) {
+            throw new IllegalArgumentException("Anzahl von win muss positiv sein");
+        }
+        this.wins = wins;
+    }
+
+*/

@@ -85,12 +85,14 @@ public class LobbyScene implements Scene {
         Button btnLeaderboard = new Button("Bestenliste");
         Button btnEditProfile = new Button("Profil bearbeiten");
         Button btnLogout = new Button("Abmelden");
+        Button btnJoinGame = new Button("Spiel beitreten");
 
         btnLogout.setOnAction(e -> logout());
         btnCreateRoom.setOnAction(e -> createRoom());
         btnEditProfile.setOnAction(e -> editProfile());
         btnLeaderboard.setOnAction(e -> leaderboard());
         btnRoomInfo.setOnAction(e -> openRoomDetails());
+        btnJoinGame.setOnAction(e -> joinGame());
 
         GridPane buttonGrid = new GridPane();
         buttonGrid.setHgap(10);
@@ -98,6 +100,7 @@ public class LobbyScene implements Scene {
         buttonGrid.setAlignment(Pos.CENTER);
         buttonGrid.addRow(0, btnCreateRoom, btnPlayerList, btnEditProfile);
         buttonGrid.addRow(1, btnRoomInfo, btnLeaderboard, btnLogout);
+        buttonGrid.addRow(2, btnJoinGame);
 
         VBox root = new VBox(mainContent, buttonGrid);
         root.setSpacing(15);
@@ -181,4 +184,8 @@ public class LobbyScene implements Scene {
     public void retrieveData() {
 
     }
+    public void joinGame() {
+        Main.changeScene(Main.scenes[8]);
+    }
+
 }

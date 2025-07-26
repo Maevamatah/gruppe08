@@ -97,6 +97,7 @@ class PlayerTest {
         });
         assertEquals("Jeder Spieler muss einen Name haben", exception.getMessage());
     }
+    
 
 
 

@@ -83,4 +83,17 @@ class TrickTest {
         assertEquals("man darf die gleiche Karte nicht 2 Mal pushen", exception.getMessage());
 
         }
+    @Test
+    public void testGetCardsIsNotSafeCopy() {
+        Trick trick = new Trick();
+        Card c1 = new Card(Value.NEUN, Color.SCHWARZ);
+        trick.addCard(c1);
+
+        Card[] cards = trick.getCards();
+        cards[0] = null; 
+
+        assertEquals(0, trick.getCardsAmount(),
+                "Wenn getCards() keine Kopie zurückgibt, kann das Array extern manipuliert werden");
+    }
+
 }

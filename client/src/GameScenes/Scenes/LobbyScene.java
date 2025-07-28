@@ -302,7 +302,7 @@ public class LobbyScene implements Scene {
     }
 
     public void playerList(){
-        GameScenes.Scenes.PlayerListScene scene = (GameScenes.Scenes.PlayerListScene) Main.scenes[8];
+        GameScenes.Scenes.PlayerListScene scene = (GameScenes.Scenes.PlayerListScene) Main.scenes[9];
         scene.retrieveData();
         Main.changeScene(scene);
     }

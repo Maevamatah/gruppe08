@@ -8,6 +8,7 @@ public class User {
     private String password;
     private String cookie;
     private int wins;
+    private boolean loggedIn = false;
 
     public User(String name, String password, int wins) {
         this.name = name;
@@ -48,4 +49,8 @@ public class User {
     public void setWins(int wins) {
         this.wins = wins;
     }
+
+    public boolean isLoggedIn() { return loggedIn; }
+
+    public void setLoggedIn(boolean loggedIn) { this.loggedIn = loggedIn; }
 }

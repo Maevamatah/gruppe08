@@ -45,4 +45,8 @@ public class RoomScene implements Scene {
     public void retrieveData() {
 
     }
+
+    public javafx.scene.Scene getFxScene() {
+        return null;
+    }
 }

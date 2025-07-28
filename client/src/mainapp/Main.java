@@ -58,6 +58,9 @@ public class Main extends Application {
         scenes[6] = new GameScenes.Scenes.EditRoomScene();
         scenes[7] = new GameScenes.Scenes.LeaderboardScene();
         scenes[8] = new GameScenes.Scenes.CosmicEidexGameScene();
+        scenes[9] = new GameScenes.Scenes.PlayerListScene();
+        scenes[10] = new GameScenes.Scenes.RatingScene();
+        scenes[11] = new GameScenes.Scenes.ResultScene();
         currentScene = scenes[0];
 
         // Set initial message listener for login scene
@@ -116,6 +119,11 @@ public class Main extends Application {
             primaryStage.setScene(cosmicEidexGameScene.getFxScene());
             primaryStage.setTitle("Cosmic Eidex Game");
             networkManager.setMessageListener(cosmicEidexGameScene::handleServerMessage);
+        }  else if (scene instanceof GameScenes.Scenes.PlayerListScene playerListScene) {
+            primaryStage.setScene(playerListScene.getFxScene());
+            primaryStage.setTitle("Spieler online");
+            networkManager.setMessageListener(playerListScene::handleServerMessage);
+            playerListScene.retrieveData();
         }
     }
 

@@ -259,11 +259,44 @@ public class Server {
                 case "getGameState" -> handleGetGameState(requestAtr);
                 case "getPlayerHand" -> handleGetPlayerHand(requestAtr);
                 case "getPlayerInfo" -> handleGetPlayerInfo(requestAtr);
+                case "getRoomPlayers" -> handleGetRoomPlayers(requestAtr);
                 default -> {
                     System.out.println("[" + clientAddress + "] Unknown command: " + request);
                     sendMessage("error;commandNotFound");
                 }
             }
+        }
+
+        private void handleGetRoomPlayers(String[] requestAtr) {
+            if (requestAtr.length < 2) {
+                sendMessage("error;missingCookie");
+                return;
+            }
+            String cookie = requestAtr[1];
+            User user = cookieCheck(cookie);
+            if (user == null || !user.isLoggedIn()) {
+                sendMessage("error;notLoggedIn");
+                return;
+            }
+
+            Room room = Server.lobby.getRoomOfUser(user);
+            if (room == null) {
+                sendMessage("error;roomNotFound");
+                return;
+            }
+
+            StringBuilder builder = new StringBuilder("roomPlayers");
+            for (Player p : room.getPlayers()) {
+                if (p == null) {
+                    builder.append(";null");
+                } else if (p.getUser() != null) {
+                    builder.append(";").append(p.getUser().getName());
+                } else {
+                    builder.append(";Bot");
+                }
+            }
+
+            sendMessage(builder.toString());
         }
 
         private void handleLogin(String[] requestAtr) {
@@ -283,6 +316,9 @@ public class Server {
                 for (User user : Server.loginManager.getUsers()) {
                     if (user.getName().equals(name)) {
                         this.user = user;
+                        user.setLoggedIn(true);
+                        Server.lobby.removePlayerByName(user.getName());
+                        Server.lobby.addPlayer(new Player(user));
                         sendMessage("success;login;" + user.getCookie());
                         System.out.println("[" + clientAddress + "] User " + name + " logged in successfully");
                         return;
@@ -320,6 +356,7 @@ public class Server {
                 sendMessage("error;cookieNotFound");
             } else {
                 if (Server.loginManager.logout(user.getName())) {
+                    user.setLoggedIn(false);
                     sendMessage("success;logout");
                     System.out.println("[" + clientAddress + "] User " + user.getName() + " logged out");
                 } else {
@@ -642,18 +679,24 @@ public class Server {
                 sendMessage("error;missingCookie");
                 return;
             }
+
             String cookie = requestAtr[1];
             User user = cookieCheck(cookie);
-            if (user == null) {
-                sendMessage("error;cookieNotFound");
-            } else {
-                System.out.println("[" + clientAddress + "] " + user.getName() + " requested player list");
-                StringBuilder builder = new StringBuilder("playerList");
-                for (User u : Server.loginManager.getUsers()) {
-                    builder.append(";").append(u.getName()).append(";").append(u.getWins());
-                }
-                sendMessage(builder.toString());
+            if (user == null || !user.isLoggedIn()) {
+                sendMessage("error;notLoggedIn");
+                return;
             }
+
+            List<Player> players = Server.lobby.getPlayers();
+
+            StringBuilder builder = new StringBuilder("playerList");
+            for (Player p : players) {
+                if (p != null && p.getUser() != null) {
+                    builder.append(";").append(p.getUser().getName());
+                }
+            }
+
+            sendMessage(builder.toString());
         }
 
         private void handleAddBot(String[] requestAtr) {

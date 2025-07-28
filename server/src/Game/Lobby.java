@@ -9,6 +9,7 @@ import java.util.List;
 public class Lobby {
     private List<Room> rooms;
     private Chat chat;
+    private static final List<Player> players = new ArrayList<>();
 
     public Lobby() {
         this.rooms = new ArrayList<>();
@@ -52,5 +53,18 @@ public class Lobby {
 
     public void setChat(Chat chat) {
         this.chat = chat;
+    }
+
+    public List<Player> getPlayers() {
+        return players;
+
+    }
+
+    public void removePlayerByName(String name) {
+        players.removeIf(p -> p.getUser() != null && p.getUser().getName().equals(name));
+    }
+
+    public void addPlayer(Player player) {
+        players.add(player);
     }
 }

@@ -260,6 +260,7 @@ public class Server {
                 case "getPlayerInfo" -> handleGetPlayerInfo(requestAtr);
                 case "getRoomPlayers" -> handleGetRoomPlayers(requestAtr);
                 case "getLeaderboard" -> handleGetLeaderboard(requestAtr);
+                case "getRoomDetails" -> handleGetRoomDetails(requestAtr);
                 default -> {
                     System.out.println("[" + clientAddress + "] Unknown command: " + request);
                     sendMessage("error;commandNotFound");
@@ -401,7 +402,7 @@ public class Server {
                 System.out.println("[" + clientAddress + "] " + user.getName() + " creating room: " + name);
                 Room newRoom = new Room(name);
                 newRoom.addPlayer(new Player(user));
-                
+
                 // Add bots if specified
                 if (requestAtr.length > 3) {
                     boolean bot1 = Boolean.parseBoolean(requestAtr[3]);
@@ -417,12 +418,48 @@ public class Server {
                         newRoom.addBot(difficulty2);
                     }
                 }
-                
+
                 Server.lobby.createRoom(newRoom);
                 newRoom.getChat().addMessage("System", "Room created by " + user.getName());
                 broadcastRoomChat(newRoom, "System", "Room created by " + user.getName());
                 sendMessage("success;createRoom");
             }
+        }
+
+        private void handleGetRoomDetails(String[] requestAtr) {
+            if (requestAtr.length < 3) {
+                sendMessage("error;missingRoomName");
+                return;
+            }
+
+            String cookie = requestAtr[1];
+            String roomName = requestAtr[2];
+
+            User user = cookieCheck(cookie);
+            if (user == null) {
+                sendMessage("error;cookieNotFound");
+                return;
+            }
+
+            Room room = Server.lobby.getRoomByName(roomName);
+            if (room == null) {
+                sendMessage("error;roomNotFound");
+                return;
+            }
+
+            StringBuilder response = new StringBuilder("roomDetails");
+            for (Player p : room.getPlayers()) {
+                if (p instanceof Bot) {
+                    response.append(";Bot");
+                } else if (p != null) {
+                    User u = p.getUser();
+                    if (u != null) {
+                        response.append(";").append(u.getName());
+                    }
+                }
+            }
+
+            sendMessage(response.toString());
         }
 
         private void handleDeleteRoom(String[] requestAtr) {
@@ -572,26 +609,34 @@ public class Server {
                 sendMessage("error;missingParameters");
                 return;
             }
+
             String cookie = requestAtr[1];
+            String roomName = requestAtr[2];
+
             User user = cookieCheck(cookie);
-            if (user == null) {
-                sendMessage("error;cookieNotFound");
-            } else {
-                String name = requestAtr[2];
-                System.out.println("[" + clientAddress + "] " + user.getName() + " requesting details for room: " + name);
-                for (Room room : Server.lobby.getRooms()) {
-                    if (room.getName().equals(name)) {
-                        Player[] players = room.getPlayers();
-                        StringBuilder builder = new StringBuilder("roomDetails");
-                        for (Player p : players) {
-                            builder.append(";").append(p != null ? p.getUser().getName() : "null");
-                        }
-                        sendMessage(builder.toString());
-                        return;
-                    }
-                }
-                sendMessage("error;roomNotFound");
+            if (user == null || !user.isLoggedIn()) {
+                sendMessage("error;notLoggedIn");
+                return;
             }
+
+            Room room = Server.lobby.getRoomByName(roomName);
+            if (room == null) {
+                sendMessage("error;roomNotFound");
+                return;
+            }
+
+            StringBuilder response = new StringBuilder("roomDetails");
+            int botCounter = 1;
+
+            for (Player p : room.getPlayers()) {
+                if (p.getUser() != null) {
+                    response.append(";").append(p.getUser().getName());
+                } else {
+                    response.append(";Bot Nr. ").append(botCounter++);
+                }
+            }
+
+            sendMessage(response.toString());
         }
 
         private void handleLeaveRoom(String[] requestAtr) {

@@ -131,6 +131,10 @@ public class NetworkManager {
         sendMessage("leaveRoom;" + currentCookie);
     }
 
+    public void getRoomDetails(String roomName) { sendMessage("getRoomDetails;" + currentCookie + ";" + roomName);}
+
+    public void editRoom(String roomName) {sendMessage("editRoom;" + currentCookie + ";" + roomName);}
+
     // Game methods
     public void startGame() {
         sendMessage("startGame;" + currentCookie);

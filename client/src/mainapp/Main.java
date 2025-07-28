@@ -1,6 +1,7 @@
 package mainapp;
 
 import GameScenes.Scene;
+import GameScenes.Scenes.RoomInfoScene;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -108,6 +109,7 @@ public class Main extends Application {
             primaryStage.setScene(roomInfoScene.getScene());
             primaryStage.setTitle("Spielraum Info");
             networkManager.setMessageListener(roomInfoScene::handleServerMessage);
+            roomInfoScene.retrieveData();
         } else if (scene instanceof GameScenes.Scenes.EditRoomScene editRoomScene) {
             primaryStage.setScene(editRoomScene.getScene());
             primaryStage.setTitle("Spielraum bearbeiten");

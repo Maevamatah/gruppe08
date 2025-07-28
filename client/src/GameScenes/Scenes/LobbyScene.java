@@ -43,9 +43,7 @@ public class LobbyScene implements Scene {
         chatInput.setOnAction(e -> {
             String message = chatInput.getText().trim();
             if (!message.isEmpty()) {
-                chat.sendMessage(message);
-                networkManager.sendChatMessage(message);
-                updateChatDisplay();
+                Main.networkManager.sendChatMessage(message);
                 chatInput.clear();
             }
         });
@@ -159,14 +157,14 @@ public class LobbyScene implements Scene {
 
     private void updateChatDisplay() {
         StringBuilder sb = new StringBuilder();
-        for (String message : chat.getChatlog()) {
-            sb.append(message).append("\n");
+        for (String msg : chat.getChatlog()) {
+            sb.append(msg).append("\n");
         }
         chatArea.setText(sb.toString());
-        chatArea.setScrollTop(Double.MAX_VALUE);
+        chatArea.setScrollTop(Double.MAX_VALUE); // scroll
     }
 
-    public static class RoomEntry {
+        public static class RoomEntry {
         private final javafx.beans.property.SimpleStringProperty name;
         private final javafx.beans.property.SimpleStringProperty playerCount;
 
@@ -225,13 +223,12 @@ public class LobbyScene implements Scene {
     }
 
     private void updateChatFromServer(String[] parts) {
-        chat.getChatlog().clear();
-        for (int i = 1; i < parts.length; i++) {
-            if (!parts[i].isEmpty()) {
-                chat.getChatlog().add(parts[i]);
+        Platform.runLater(() -> {
+            for (int i = 1; i < parts.length; i++) {
+                chat.receiveMessage(parts[i]);
             }
-        }
-        updateChatDisplay();
+            updateChatDisplay();
+        });
     }
 
     private void loadRoomsFromServer() {

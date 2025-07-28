@@ -126,9 +126,8 @@ public class Server {
         private void broadcastLobbyChat(String sender, String message) {
             String chatMessage = "chatlog;" + "[" + sender + "] " + message;
             for (ClientHandler client : connectedClients) {
-                if (Server.lobby.getRoomOfUser(client.user) == null) {
-                    client.sendMessage(chatMessage);
-                }
+                client.sendMessage(chatMessage);
+
             }
         }
 

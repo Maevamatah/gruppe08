@@ -163,6 +163,8 @@ public class EditProfileScene implements Scene {
         }
 
         // Send profile update to server
+        networkManager.sendMessage("editProfile;" + Main.networkManager.getCookie() + ";" + name + ";" + password);
+
     }
     /**
      * Pops up an error message with the given text.

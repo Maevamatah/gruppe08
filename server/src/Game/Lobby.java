@@ -24,10 +24,13 @@ public class Lobby {
     }
 
     public Room getRoomOfUser(User user) {
+        if (user == null) return null;
+
         for(Room room : rooms) {
             Player[] players = room.getPlayers();
             for (Player player : players) {
-                if (player.getUser().getName().equals(user.getName())) {
+                if (player != null && player.getUser() != null &&
+                        player.getUser().getName().equals(user.getName())) {
                     return room;
                 }
             }

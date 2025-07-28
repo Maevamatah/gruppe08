@@ -1,32 +1,27 @@
 package Game.Card;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Trick {
-    private Card[] cards;
+    private List<Integer> playerIndices;
+    private List<String> cards;
 
     public Trick() {
-        this.cards = new Card[3];
+        this.playerIndices = new ArrayList<>();
+        this.cards = new ArrayList<>();
     }
 
-    public Card[] getCards() {
+    public void addCard(int playerIndex, String card) {
+        playerIndices.add(playerIndex);
+        cards.add(card);
+    }
+
+    public List<String> getCards() {
         return cards;
     }
 
-    public void addCard(Card card) {
-        for(int i = 0; i < cards.length; i++) {
-            if(cards[i] == null) {
-                cards[i] = card;
-                break;
-            }
-        }
-    }
-
-    public int getCardsAmount() {
-        int amount = 0;
-        for (Card card : cards) {
-            if (card != null) {
-                amount++;
-            }
-        }
-        return amount;
+    public List<Integer> getPlayerIndices() {
+        return playerIndices;
     }
 }

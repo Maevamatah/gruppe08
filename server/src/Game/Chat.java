@@ -15,7 +15,10 @@ public class Chat {
     }
 
     public void addMessage(String name, String message) {
-        String newMessage = "[" + name + "] " + message;
-        chatLog.add(newMessage);
+        chatLog.add("[" + name + "] " + message);
+        // Keep chat log to a reasonable size
+        if (chatLog.size() > 100) {
+            chatLog.remove(0);
+        }
     }
 }

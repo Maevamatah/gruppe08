@@ -1,11 +1,13 @@
 package GameScenes.Scenes;
 
 import GameScenes.Scene;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import mainapp.Main;
+import mainapp.NetworkManager;
 /**
  * UI scene that allows the user to create a new game room with optional bots and difficulty settings.
  */
@@ -15,6 +17,7 @@ public class CreateRoomScene implements Scene {
     private boolean botNr2;
     private int botNr1Difficulty;
     private int botNr2Difficulty;
+    private NetworkManager networkManager;
 
     private javafx.scene.Scene fxScene;
     /**
@@ -28,6 +31,7 @@ public class CreateRoomScene implements Scene {
         this.botNr2 = false;
         this.botNr1Difficulty = 0;
         this.botNr2Difficulty = 0;
+        this.networkManager = Main.networkManager;
 
         VBox root = new VBox(10);
         root.setPadding(new Insets(20));
@@ -83,10 +87,56 @@ public class CreateRoomScene implements Scene {
         return fxScene;
     }
     /**
-     * Placeholder method for actually creating the game room.
+     * Creates the game room by sending request to server.
      */
     public void create(){
-        // TODO
+        if (name == null || name.trim().isEmpty()) {
+            showError("Please enter a room name.");
+            return;
+        }
+
+        // Build the create room request with bot information
+        StringBuilder request = new StringBuilder("createRoom;");
+        request.append(networkManager.getCookie()).append(";");
+        request.append(name.trim());
+        
+        // Add bot information
+        request.append(";").append(botNr1);
+        if (botNr1) {
+            request.append(";").append(botNr1Difficulty);
+        }
+        request.append(";").append(botNr2);
+        if (botNr2) {
+            request.append(";").append(botNr2Difficulty);
+        }
+
+        // Send create room request to server
+        networkManager.sendMessage(request.toString());
+    }
+
+    public void handleServerMessage(String message) {
+        System.out.println("CreateRoomScene received message: " + message);
+
+        Platform.runLater(() -> {
+            if (NetworkManager.isSuccess(message)) {
+                String[] parts = NetworkManager.parseMessage(message);
+                if (parts.length > 1 && parts[1].equals("createRoom")) {
+                    // Room created successfully, go back to lobby
+                    Main.changeScene(Main.scenes[2]);
+                    ((LobbyScene) Main.scenes[2]).retrieveData(); // Force refresh
+
+                }
+            } else if (NetworkManager.isError(message)) {
+                String errorType = NetworkManager.getErrorType(message);
+                String errorMessage = "Failed to create room: " + errorType;
+                showError(errorMessage);
+            }
+        });
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
+        alert.showAndWait();
     }
     /**
      * Returnsto the lobby scene without saving changes.

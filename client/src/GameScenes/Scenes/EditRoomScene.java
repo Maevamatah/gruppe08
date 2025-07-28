@@ -18,6 +18,7 @@ public class EditRoomScene implements Scene {
     private String name;
     private String[] players;
     private javafx.scene.Scene fxScene;
+    private mainapp.NetworkManager networkManager;
 
 
     /**
@@ -27,6 +28,7 @@ public class EditRoomScene implements Scene {
     public EditRoomScene() {
         this.name = "";
         this.players = new String[3];
+        this.networkManager = mainapp.Main.networkManager;
 
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
@@ -62,8 +64,10 @@ public class EditRoomScene implements Scene {
         addBotBtn.setOnAction(e -> {
             if (!playerList.getItems().contains("Bot Nr. 1")) {
                 playerList.getItems().add("Bot Nr. 1");
+                networkManager.addBot(1); // Default medium difficulty
             } else if (!playerList.getItems().contains("Bot Nr. 2")) {
                 playerList.getItems().add("Bot Nr. 2");
+                networkManager.addBot(1); // Default medium difficulty
             }
         });
 

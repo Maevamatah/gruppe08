@@ -2,12 +2,14 @@ package GameScenes.Scenes;
 
 import GameScenes.Chat;
 import GameScenes.Scene;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import mainapp.Main;
+import mainapp.NetworkManager;
 /**
  * This scene shows detailed information about a game room
  * Players can view the room name, see who is inside, chat,
@@ -18,6 +20,9 @@ public class RoomInfoScene implements Scene {
     private String[] players;
     private javafx.scene.Scene fxScene;
     private String name;
+    private NetworkManager networkManager;
+    private ListView<String> playerList;
+    private TextArea chatArea;
     /**
      * Sets up the UI to show room name, player list, chat, and action buttons.
      * Some test data is used here temporarily to simulate real players.
@@ -27,6 +32,8 @@ public class RoomInfoScene implements Scene {
     public RoomInfoScene(String name) {
         this.chat = new Chat();
         this.players = new String[]{"Elly", "Bot Nr. 1", null}; //test data
+        this.networkManager = Main.networkManager;
+        this.name = name;
 
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
@@ -49,7 +56,7 @@ public class RoomInfoScene implements Scene {
 
         VBox playerBox = new VBox(5);
         Label playerTitle = new Label("Spieler");
-        ListView<String> playerList = new ListView<>();
+        playerList = new ListView<>();
         for (String p : players) {
             if (p != null) playerList.getItems().add(p);
         }
@@ -63,7 +70,7 @@ public class RoomInfoScene implements Scene {
         // Chat
         VBox chatBox = new VBox(5);
         Label chatTitle = new Label("Chat");
-        TextArea chatArea = new TextArea();
+        chatArea = new TextArea();
         chatArea.setEditable(false);
         chatArea.setPrefHeight(150);
 
@@ -77,8 +84,7 @@ public class RoomInfoScene implements Scene {
         chatInput.setOnAction(e -> {
             String msg = chatInput.getText();
             if (!msg.isBlank()) {
-                chat.sendMessage(msg);
-                chatArea.appendText("[Du] " + msg + "\n");
+                networkManager.sendChatMessage(msg);
                 chatInput.clear();
             }
         });
@@ -108,6 +114,9 @@ public class RoomInfoScene implements Scene {
         backBtn.setOnAction(e -> cancel());
 
         editBtn.setOnAction(e -> edit());
+        enterBtn.setOnAction(e -> enter());
+        leaveBtn.setOnAction(e -> leave());
+        startBtn.setOnAction(e -> start());
 
         root.setBottom(backBtn);
         BorderPane.setAlignment(backBtn, Pos.CENTER);
@@ -135,27 +144,25 @@ public class RoomInfoScene implements Scene {
     }
     /**
      * Triggered when the user wants to enter the room.
-     * (Not implemented yet.)
      */
     public void enter() {
-
-
+        if (name != null) {
+            networkManager.joinRoom(name);
         }
+    }
 
     /**
      * Triggered when the user wants to leave the room.
-     * (Not implemented yet.)
      */
     public void leave() {
-
-
+        networkManager.leaveRoom();
     }
     /**
      * Triggered when the user wants to start the game.
-     * (Not implemented yet.)
      */
     public void start() {
-
+        networkManager.startGame();
+        Main.changeScene(Main.scenes[8]); // Go to game scene
     }
 
     /**
@@ -168,7 +175,70 @@ public class RoomInfoScene implements Scene {
      * Updates the room info from the server.
      */
     public void retrieveData() {
+        if (name != null && networkManager.isConnected()) {
+            networkManager.getChat();
+        }
+    }
 
+    public void handleServerMessage(String message) {
+        System.out.println("RoomInfoScene received message: " + message);
+
+        Platform.runLater(() -> {
+            String[] parts = NetworkManager.parseMessage(message);
+
+            if (parts.length > 0) {
+                switch (parts[0]) {
+                    case "roomDetails":
+                        updatePlayerList(parts);
+                        break;
+                    case "chatlog":
+                        updateChatFromServer(parts);
+                        break;
+                    case "success":
+                        if (parts.length > 1) {
+                            switch (parts[1]) {
+                                case "joinRoom":
+                                    // Successfully joined room
+                                    break;
+                                case "leaveRoom":
+                                    // Successfully left room, go back to lobby
+                                    Main.changeScene(Main.scenes[2]);
+                                    break;
+                                case "sendChat":
+                                    // Chat message sent successfully, refresh chat
+                                    networkManager.getChat();
+                                    break;
+                            }
+                        }
+                        break;
+                    case "error":
+                        String errorType = NetworkManager.getErrorType(message);
+                        showError("Error: " + errorType);
+                        break;
+                }
+            }
+        });
+    }
+
+    private void updatePlayerList(String[] parts) {
+        playerList.getItems().clear();
+        for (int i = 1; i < parts.length; i++) {
+            if (parts[i] != null && !parts[i].isEmpty()) {
+                playerList.getItems().add(parts[i]);
+            }
+        }
+    }
+
+    private void updateChatFromServer(String[] parts) {
+        chatArea.clear();
+        for (int i = 1; i < parts.length; i++) {
+            chatArea.appendText(parts[i] + "\n");
+        }
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
+        alert.showAndWait();
     }
 
 }

@@ -19,6 +19,7 @@ public class Main extends Application {
      * The main window of the JavaFX application
      */
     private static Stage primaryStage;
+    public static NetworkManager networkManager;
 
     /**
      * constructor
@@ -26,6 +27,12 @@ public class Main extends Application {
     public Main() {
         scenes = new Scene[12];
         currentScene = null;
+        networkManager = new NetworkManager();
+
+        // Connect to server
+        if (!networkManager.connect()) {
+            System.err.println("Failed to connect to server!");
+        }
     }
     /**
      * The main method. Launches JavaFX application.
@@ -53,6 +60,8 @@ public class Main extends Application {
         scenes[8] = new GameScenes.Scenes.CosmicEidexGameScene();
         currentScene = scenes[0];
 
+        // Set initial message listener for login scene
+        networkManager.setMessageListener(((GameScenes.Scenes.LoginScene) scenes[0])::handleServerMessage);
 
         primaryStage = stage;
         changeScene(currentScene);
@@ -66,35 +75,47 @@ public class Main extends Application {
      * @param scene the new scene to display (must not be null)
      */
     public static void changeScene(GameScenes.Scene scene) {
+        System.out.println("Main.changeScene called with: " + scene.getClass().getSimpleName());
         currentScene = scene;
         javafx.scene.Scene fxScene = null;
 
         if (scene instanceof GameScenes.Scenes.LoginScene loginScene) {
             primaryStage.setScene(loginScene.getFxScene());
+            // Set message listener for login scene
+            networkManager.setMessageListener(loginScene::handleServerMessage);
         } else if (scene instanceof GameScenes.Scenes.RegisterScene registerScene) {
             primaryStage.setScene(registerScene.getFxScene());
             primaryStage.setTitle("Registrierung");
+            networkManager.setMessageListener(registerScene::handleServerMessage);
         } else if (scene instanceof GameScenes.Scenes.LobbyScene lobbyScene) {
+            System.out.println("Setting LobbyScene and updating message listener");
             primaryStage.setScene(lobbyScene.getFxScene());
             primaryStage.setTitle("Lobby");
+            networkManager.setMessageListener(lobbyScene::handleServerMessage);
+            System.out.println("LobbyScene set successfully");
         } else if (scene instanceof GameScenes.Scenes.EditProfileScene editProfileScene) {
             primaryStage.setScene(editProfileScene.getFxScene());
             primaryStage.setTitle("Profil bearbeiten");
+            networkManager.setMessageListener(editProfileScene::handleServerMessage);
         } else if (scene instanceof GameScenes.Scenes.CreateRoomScene createRoomScene) {
             primaryStage.setScene(createRoomScene.getFxScene());
             primaryStage.setTitle("Spielraum erstellen");
+            networkManager.setMessageListener(createRoomScene::handleServerMessage);
         } else if (scene instanceof GameScenes.Scenes.RoomInfoScene roomInfoScene) {
             primaryStage.setScene(roomInfoScene.getScene());
             primaryStage.setTitle("Spielraum Info");
+            networkManager.setMessageListener(roomInfoScene::handleServerMessage);
         } else if (scene instanceof GameScenes.Scenes.EditRoomScene editRoomScene) {
             primaryStage.setScene(editRoomScene.getScene());
             primaryStage.setTitle("Spielraum bearbeiten");
         } else if (scene instanceof GameScenes.Scenes.LeaderboardScene leaderboardScene) {
             primaryStage.setScene(leaderboardScene.getFxScene());
             primaryStage.setTitle("Bestenliste");
+            networkManager.setMessageListener(leaderboardScene::handleServerMessage);
         } else if (scene instanceof GameScenes.Scenes.CosmicEidexGameScene cosmicEidexGameScene) {
             primaryStage.setScene(cosmicEidexGameScene.getFxScene());
             primaryStage.setTitle("Cosmic Eidex Game");
+            networkManager.setMessageListener(cosmicEidexGameScene::handleServerMessage);
         }
     }
 

@@ -90,10 +90,13 @@ public class LobbyScene implements Scene {
 
         // Buttons with improved styling
         Button btnCreateRoom = new Button("Raum erstellen");
-        Button btnJoinGame = new Button("Spiel beitreten");
+        Button btnRoomInfo = new Button("Raum Details");
+        Button btnPlayerList = new Button("Spielerliste");
         Button btnLeaderboard = new Button("Bestenliste");
         Button btnEditProfile = new Button("Profil bearbeiten");
         Button btnLogout = new Button("Abmelden");
+        Button btnJoinGame = new Button("Spiel beitreten");
+
 
         // Apply consistent button styling
         String buttonStyle = "-fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-font-weight: bold; " +
@@ -105,34 +108,45 @@ public class LobbyScene implements Scene {
                                  "-fx-background-radius: 5px; -fx-padding: 8px 16px; -fx-cursor: hand;";
 
         btnCreateRoom.setStyle(buttonStyle);
-        btnJoinGame.setStyle(buttonStyle);
+        btnRoomInfo.setStyle(buttonStyle);
+        btnPlayerList.setStyle(buttonStyle);
         btnLeaderboard.setStyle(buttonStyle);
         btnEditProfile.setStyle(buttonStyle);
         btnLogout.setStyle(logoutButtonStyle);
+        btnJoinGame.setStyle(buttonStyle);
 
         // Add hover effects
         btnCreateRoom.setOnMouseEntered(e -> btnCreateRoom.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
         btnCreateRoom.setOnMouseExited(e -> btnCreateRoom.setStyle(buttonStyle));
-        btnJoinGame.setOnMouseEntered(e -> btnJoinGame.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
-        btnJoinGame.setOnMouseExited(e -> btnJoinGame.setStyle(buttonStyle));
+        btnRoomInfo.setOnMouseEntered(e -> btnCreateRoom.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
+        btnRoomInfo.setOnMouseExited(e -> btnCreateRoom.setStyle(buttonStyle));
+        btnPlayerList.setOnMouseEntered(e -> btnCreateRoom.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
+        btnPlayerList.setOnMouseExited(e -> btnCreateRoom.setStyle(buttonStyle));
         btnLeaderboard.setOnMouseEntered(e -> btnLeaderboard.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
         btnLeaderboard.setOnMouseExited(e -> btnLeaderboard.setStyle(buttonStyle));
         btnEditProfile.setOnMouseEntered(e -> btnEditProfile.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
         btnEditProfile.setOnMouseExited(e -> btnEditProfile.setStyle(buttonStyle));
         btnLogout.setOnMouseEntered(e -> btnLogout.setStyle(logoutButtonStyle + "-fx-background-color: #c82333;"));
         btnLogout.setOnMouseExited(e -> btnLogout.setStyle(logoutButtonStyle));
+        btnJoinGame.setOnMouseEntered(e -> btnJoinGame.setStyle(buttonStyle + "-fx-background-color: #0056b3;"));
+        btnJoinGame.setOnMouseExited(e -> btnJoinGame.setStyle(buttonStyle));
 
         btnLogout.setOnAction(e -> logout());
         btnCreateRoom.setOnAction(e -> createRoom());
         btnJoinGame.setOnAction(e -> joinGame());
         btnLeaderboard.setOnAction(e -> openLeaderboard());
         btnEditProfile.setOnAction(e -> openEditProfile());
+        btnRoomInfo.setOnAction(e -> openRoomDetails());
+        btnPlayerList.setOnAction(e -> playerList());
 
-        HBox buttonBox = new HBox(10, btnCreateRoom, btnJoinGame, btnLeaderboard, btnEditProfile, btnLogout);
-        buttonBox.setPadding(new Insets(15));
-        buttonBox.setAlignment(Pos.CENTER);
+        GridPane buttonGrid = new GridPane();
+        buttonGrid.setHgap(10);
+        buttonGrid.setVgap(10);
+        buttonGrid.setAlignment(Pos.CENTER);
+        buttonGrid.addRow(0, btnCreateRoom, btnPlayerList, btnEditProfile);
+        buttonGrid.addRow(1, btnRoomInfo, btnLeaderboard, btnLogout);
 
-        VBox root = new VBox(mainContent, buttonBox);
+        VBox root = new VBox(mainContent, buttonGrid);
         root.setSpacing(20);
         root.setPadding(new Insets(20));
         root.setStyle("-fx-background-color: #f8f9fa;");
@@ -273,9 +287,24 @@ public class LobbyScene implements Scene {
         }
     }
 
+    private void openRoomDetails() {
+        RoomEntry selected = roomTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            String name = selected.nameProperty().get();
+            RoomInfoScene roomInfo = new RoomInfoScene(name);
+            Main.changeScene(roomInfo);
+        }
+    }
+
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
         alert.showAndWait();
+    }
+
+    public void playerList(){
+        GameScenes.Scenes.PlayerListScene scene = (GameScenes.Scenes.PlayerListScene) Main.scenes[8];
+        scene.retrieveData();
+        Main.changeScene(scene);
     }
 
     @Override

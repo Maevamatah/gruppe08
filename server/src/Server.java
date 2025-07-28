@@ -29,7 +29,10 @@ public class Server {
 
     public Server() {
     }
-
+    /**
+     * Initializes the server's components (LoginManager, Lobby) and starts the
+     * main server loop to accept client connections.
+     */
     public static void init() {
         loginManager = new LoginManager();
         lobby = new Lobby();
@@ -60,14 +63,20 @@ public class Server {
             this.socket = socket;
             this.clientAddress = socket.getInetAddress().toString();
         }
-
+        /**
+         * Sends a message to the connected client.
+         * @param message The message to send.
+         */
         public void sendMessage(String message) {
             if (out != null) {
                 System.out.println("[" + clientAddress + "] Sending: " + message);
                 out.println(message);
             }
         }
-
+        /**
+         * The main execution loop for the client handler thread.
+         * Listens for incoming messages, processes them, and handles disconnection.
+         */
         @Override
         public void run() {
             try {
@@ -94,7 +103,10 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles the logic for when a user disconnects,
+         * notifying the roo and removing the user.
+         */
         private void handleDisconnect() {
             Room room = Server.lobby.getRoomOfUser(user);
             if (room != null) {
@@ -112,7 +124,12 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * broadcasts a chat message to all players in room.
+         * @param room The room to send the message to.
+         * @param sender The name of the message sender.
+         * @param message The message content.
+         */
         private void broadcastRoomChat(Room room, String sender, String message) {
             String chatMessage = "chatlog;" + "[" + sender + "] " + message;
             for (ClientHandler client : connectedClients) {
@@ -122,7 +139,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * broadcasts a chat message to all connected users (lobby chat).
+         * @param sender The name of the message sender.
+         * @param message The message content.
+         */
         private void broadcastLobbyChat(String sender, String message) {
             String chatMessage = "chatlog;" + "[" + sender + "] " + message;
             for (ClientHandler client : connectedClients) {
@@ -130,7 +151,11 @@ public class Server {
 
             }
         }
-
+        /**
+         *validates a client's cookie to authenticate the user.
+         * @param cookie The cookie sting sent by the client.
+         * @return The authenticated {@link User} object, or null if the cookie is invalid
+         */
         private User cookieCheck(String cookie) {
             if (cookie == null) return null;
             for (User user : Server.loginManager.getUsers()) {
@@ -142,6 +167,12 @@ public class Server {
             return null;
         }
 
+        /**
+         * Gets the index of a player within a room's player array.
+         * @param room The room to search in.
+         * @param user The user to find.
+         * @return The index of the player (0-2), or -1 if not found.
+         */
         private int getPlayerIndex(Room room, User user) {
             System.out.println("[" + clientAddress + "] Getting player index for user: " + user.getName());
             for (int i = 0; i < room.getPlayers().length; i++) {
@@ -155,7 +186,12 @@ public class Server {
             System.out.println("[" + clientAddress + "] User not found in room");
             return -1;
         }
-
+         /**
+         * Gets the Player object associated with a User in a specific room.
+         * @param room The room to search in.
+         * @param user The user to find.
+         * @return The {@link Player} object, or null if not found.
+         */
         private Player getPlayer(Room room, User user) {
             for (Player p : room.getPlayers()) {
                 if (p != null && p.getUser().equals(user)) {
@@ -164,11 +200,19 @@ public class Server {
             }
             return null;
         }
-
+        /**
+         * Extracts the suit from a card string.
+         * @param card The card string (e.g., "König♠").
+         * @return The suit character (e.g., "♠").
+         */
         private String getSuit(String card) {
             return card.substring(card.length() - 1);
         }
-
+         /**
+         * Gets the numerical index of a card's rank for comparison.
+         * @param card The card string (e.g., "König♠").
+         * @return The index of the rank (0-8), or -1 if not found.
+         */
         private int getRankIndex(String card) {
             String rank = card.substring(0, card.length() - 1);
             String[] ranks = {"6", "7", "8", "9", "10", "Banner", "Under", "Ober", "König"};
@@ -179,7 +223,13 @@ public class Server {
             }
             return -1;
         }
-
+         /**
+         * Checks if a player's hand contains a card of a specific suit.
+          * helper method for isValidPlay method
+         * @param hand The list of cards in the player's hand.
+         * @param suit The suit to check for.
+         * @return True if the hand contains the suit, false otherwise.
+         */
         private boolean hasSuit(List<String> hand, String suit) {
             for (String c : hand) {
                 if (getSuit(c).equals(suit)) {
@@ -188,7 +238,13 @@ public class Server {
             }
             return false;
         }
-
+        /**
+         * checks if playing a specific card is a legal move
+         * @param room The current game room.
+         * @param player The player making the move.
+         * @param card The card being played.
+         * @return True if the move is valid, false otherwise.
+         */
         private boolean isValidPlay(Room room, Player player, String card) {
             if (room.getCurrentTrick().getCards().isEmpty()) {
                 return true;
@@ -199,7 +255,14 @@ public class Server {
             }
             return true;
         }
-
+        /**
+         * determines if a card is higher than the current winning card in a trick.
+         * @param card The card to check.
+         * @param winningCard The current winning card.
+         * @param ledSuit The suit that was led in the trick.
+         * @param trumpSuit The trump suit for the game.
+         * @return True if the new card wins, false otherwise.
+         */
         private boolean isHigher(String card, String winningCard, String ledSuit, String trumpSuit) {
             boolean cardIsTrump = getSuit(card).equals(trumpSuit);
             boolean winningIsTrump = getSuit(winningCard).equals(trumpSuit);
@@ -215,7 +278,11 @@ public class Server {
                 return false;
             }
         }
-
+        /**
+         * Determines the winner of a completed trick.
+         * @param room The current game room.
+         * @return The index of the winning player.
+         */
         private int determineTrickWinner(Room room) {
             List<String> cards = room.getCurrentTrick().getCards();
             List<Integer> players = room.getCurrentTrick().getPlayerIndices();
@@ -232,7 +299,11 @@ public class Server {
             }
             return winningPlayer;
         }
-
+        /**
+         * Parses a request from the client and routes it to the appropriate handler method.
+         * The request is a semicolon-delimited string.
+         * @param request The full request string from the client.
+         */
         public void processRequest(String request) {
             String[] requestAtr = request.split(";");
             switch (requestAtr[0]) {
@@ -267,7 +338,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request to get the list of players in the user's current room.
+         * Protocol: getRoomPlayers;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleGetRoomPlayers(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -299,7 +374,11 @@ public class Server {
 
             sendMessage(builder.toString());
         }
-
+        /**
+         * Handles a user login request.
+         * Protocol: login;{username};{password}
+         * @param requestAtr The parsed request array.
+         */
         private void handleLogin(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -328,7 +407,11 @@ public class Server {
                 sendMessage("error;userNotFound");
             }
         }
-
+        /**
+         * handles a user registration request.
+         * Protocol: register;{username};{password}
+         * @param requestAtr The parsed request array.
+         */
         private void handleRegister(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -344,7 +427,11 @@ public class Server {
                 sendMessage("error;usernameTaken");
             }
         }
-
+        /**
+         * handles the user logout request.
+         * Protocol: logout;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleLogout(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -365,7 +452,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handle request to edit a user's profile
+         * Protocol: editProfile;{cookie};{newName};{newPassword}
+         * @param requestAtr The parsed request array
+         */
         private void handleEditProfile(String[] requestAtr) {
             if (requestAtr.length < 4) {
                 sendMessage("error;missingParameters");
@@ -387,7 +478,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request to create a new game room.
+         * Protocol: createRoom;{cookie};{roomName};{hasBot1};{difficulty1};{hasBot2};{difficulty2}
+         * @param requestAtr The parsed request array
+         */
         private void handleCreateRoom(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -425,7 +520,11 @@ public class Server {
                 sendMessage("success;createRoom");
             }
         }
-
+        /**
+         * Handles a request to get details (player names) of a room and room name
+         * Protocol: getRoomDetails;{cookie};{roomName}
+         * @param requestAtr The parsed request array.
+         */
         private void handleGetRoomDetails(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingRoomName");
@@ -461,7 +560,11 @@ public class Server {
 
             sendMessage(response.toString());
         }
-
+        /**
+         * Handles a request to delete a game room. Only the room owner can do this.
+         * Protocol: deleteRoom;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleDeleteRoom(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -486,7 +589,11 @@ public class Server {
             sendMessage("success;deleteRoom");
         }
 
-
+        /**
+         * Handles a request to edit a game room properties (e.g name).
+         * Protocol: editRoom;{cookie};{newName}
+         * @param requestAtr The parsed request array
+         */
         private void handleEditRoom(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -508,7 +615,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request for a user to join an existing game room.
+         * protocol: joinRoom;{cookie};{roomName}
+         * @param requestAtr The parsed request array.
+         */
         private void handleJoinRoom(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -578,7 +689,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Checks if the requesting user is the owner of their current room.
+         * Protocol: checkRoomOwner;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleCheckRoomOwner(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -605,7 +720,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handle a request to get player names for a specified room.
+         * Protocol: roomDetails;{cookie};{roomName}
+         * @param requestAtr The parsed request array.
+         */
         private void handleRoomDetails(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -640,7 +759,11 @@ public class Server {
 
             sendMessage(response.toString());
         }
-
+        /**
+         * Handle a request for a user to leave their current room.
+         * Protocol: leaveRoom;{cookie}
+         * @param requestAtr The parsed request array
+         */
         private void handleLeaveRoom(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -668,7 +791,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request to get the chat log (room or lobby).
+         * Protocol: getChat;{cookie}
+         * @param requestAtr The parsed request array
+         */
         private void handleGetChat(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -695,7 +822,11 @@ public class Server {
                 sendMessage(message.toString());
             }
         }
-
+        /**
+         * Handles a request to send a chat message (room or lobby).
+         * Protocol: sendChat;{cookie};{message}
+         * @param requestAtr The parsed request array
+         */
         private void handleSendChat(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -720,7 +851,11 @@ public class Server {
                 sendMessage("success;sendChat");
             }
         }
-
+        /**
+         * Handles a request to get the list of all player currently in lobby
+         * Protocol: playerList;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handlePlayerList(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -745,7 +880,11 @@ public class Server {
 
             sendMessage(builder.toString());
         }
-
+        /**
+         * Handles a request to add a bot to the user's current room.
+         * Protocol: addBot;{cookie};{difficulty}
+         * @param requestAtr The parsed request array.
+         */
         private void handleAddBot(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -770,7 +909,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request to get the list of all availble game rooms
+         * protocol: getRooms;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleGetRooms(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -789,7 +932,11 @@ public class Server {
                 sendMessage(builder.toString());
             }
         }
-
+        /**
+         * handles a request to start the game in the user's current room.
+         * protocol: startGame;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleStartGame(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -814,6 +961,11 @@ public class Server {
                 }
             }
         }
+        /**
+         * Handles a request to get the leaderboard data
+         * Protocol: getLeaderboard;{cookie}
+         * @param requestAtr the parsed request array
+         */
         private void handleGetLeaderboard(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -838,7 +990,11 @@ public class Server {
 
             sendMessage(builder.toString());
         }
-
+        /**
+         * Handles a request to set the trump suit for the current game.
+         * Protocol: setTrump;{cookie};{suit}
+         * @param requestAtr The parsed request array.
+         */
         private void handleSetTrump(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -895,7 +1051,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request from a player to play a card.
+         * Protocol: playCard;{cookie};{card}
+         * @param requestAtr The parsed request array.
+         */
         private void handlePlayCard(String[] requestAtr) {
             if (requestAtr.length < 3) {
                 sendMessage("error;missingParameters");
@@ -1025,7 +1185,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request to get the full current game state.
+         * Protocol: getGameState;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleGetGameState(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -1058,7 +1222,13 @@ public class Server {
                 }
             }
         }
-                private void sendInitialGameState(ClientHandler client, Room room) {
+        /**
+         * send the initial game state to a client, including their hand.
+         * Used when a game starts or a player joins a game in progress.
+         * @param client The client handler to send the state to.
+         * @param room The room containing the game.
+         */
+        private void sendInitialGameState(ClientHandler client, Room room) {
             System.out.println("[" + clientAddress + "] Sending initial game state to " + (client.user != null ? client.user.getName() : "unknown"));
             System.out.println("[" + clientAddress + "] Room state: currentPlayer=" + room.getCurrentPlayerIndex() + ", trump=" + room.getTrumpSuit() + ", deckSize=" + room.getDeck().size());
             
@@ -1094,7 +1264,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Manages bot turns. It continuously calls the bot's move logic
+         * when it is a bot's turn and the game is not over.
+         * @param room The room where the bot move should be handled.
+         */
         // Helper method to handle bot moves and chain them properly
         private void handleBotMoves(Room room) {
             // Keep processing bot moves until it's a human player's turn or game is over
@@ -1178,8 +1352,11 @@ public class Server {
             }
         }
 
-
-
+        /**
+         * Handles a request to get the player's own hand of cards.
+         * Protocol: getPlayerHand;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleGetPlayerHand(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");
@@ -1207,7 +1384,11 @@ public class Server {
                 }
             }
         }
-
+        /**
+         * Handles a request to get player info (name and index in the room).
+         * Protocol: getPlayerInfo;{cookie}
+         * @param requestAtr The parsed request array.
+         */
         private void handleGetPlayerInfo(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");

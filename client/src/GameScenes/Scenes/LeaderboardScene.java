@@ -2,6 +2,8 @@ package GameScenes.Scenes;
 
 import GameScenes.Scene;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -26,6 +28,7 @@ public class LeaderboardScene implements Scene {
     private NetworkManager networkManager;
     private TableView<PlayerEntry> table;
     private javafx.scene.Scene fxScene;
+    private ObservableList<PlayerEntry> entries = FXCollections.observableArrayList();
 
     /**
      * Creates a leaderboard scene with placeholder test data.
@@ -37,7 +40,7 @@ public class LeaderboardScene implements Scene {
         this.networkManager = Main.networkManager;
 
         buildScene();
-        loadLeaderboardData();
+        retrieveData();
     }
 
 
@@ -58,7 +61,7 @@ public class LeaderboardScene implements Scene {
         root.setTop(title);
 
         // Table with improved styling
-        table = new TableView<>();
+        table = new TableView<>(entries);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         table.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 13px; -fx-background-color: white; " +
                       "-fx-border-color: #dee2e6; -fx-border-radius: 8px; -fx-background-radius: 8px;");
@@ -159,27 +162,30 @@ public class LeaderboardScene implements Scene {
      * Placeholder for refreshing leaderboard data.
      */
     public void retrieveData() {
-        loadLeaderboardData();
+        Main.networkManager.sendMessage("getLeaderboard;" + Main.networkManager.getCookie());
     }
 
-    private void loadLeaderboardData() {
-        if (networkManager.isConnected()) {
-        }
-    }
 
     public void handleServerMessage(String message) {
         System.out.println("LeaderboardScene received message: " + message);
 
-        Platform.runLater(() -> {
-            String[] parts = NetworkManager.parseMessage(message);
+        if (message.startsWith("leaderboard")) {
+            String[] parts = message.split(";");
+            List<PlayerEntry> entries = new ArrayList<>();
 
-            if (parts.length > 0 && parts[0].equals("playerList")) {
-                updatePlayerList(parts);
-            } else if (NetworkManager.isError(message)) {
-                String errorType = NetworkManager.getErrorType(message);
-                showError("Fehler beim Laden der Bestenliste: " + errorType);
+            for (int i = 1; i < parts.length; i++) {
+                String[] playerData = parts[i].split(",");
+                if (playerData.length == 2) {
+                    String name = playerData[0];
+                    int wins = Integer.parseInt(playerData[1]);
+                    entries.add(new PlayerEntry(name, wins));
+                }
             }
-        });
+
+            Platform.runLater(() -> {
+                this.entries.setAll(entries);
+            });
+        }
     }
 
     private void updatePlayerList(String[] parts) {

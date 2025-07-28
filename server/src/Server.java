@@ -260,6 +260,7 @@ public class Server {
                 case "getPlayerHand" -> handleGetPlayerHand(requestAtr);
                 case "getPlayerInfo" -> handleGetPlayerInfo(requestAtr);
                 case "getRoomPlayers" -> handleGetRoomPlayers(requestAtr);
+                case "getLeaderboard" -> handleGetLeaderboard(requestAtr);
                 default -> {
                     System.out.println("[" + clientAddress + "] Unknown command: " + request);
                     sendMessage("error;commandNotFound");
@@ -766,6 +767,30 @@ public class Server {
                     }
                 }
             }
+        }
+        private void handleGetLeaderboard(String[] requestAtr) {
+            if (requestAtr.length < 2) {
+                sendMessage("error;missingCookie");
+                return;
+            }
+
+            String cookie = requestAtr[1];
+            User user = cookieCheck(cookie);
+            if (user == null || !user.isLoggedIn()) {
+                sendMessage("error;notLoggedIn");
+                return;
+            }
+
+            List<Player> players = Server.lobby.getPlayers();
+            StringBuilder builder = new StringBuilder("leaderboard");
+
+            for (Player p : players) {
+                if (p.getUser() != null) {
+                    builder.append(";").append(p.getUser().getName()).append(",").append(p.getUser().getWins());
+                }
+            }
+
+            sendMessage(builder.toString());
         }
 
         private void handleSetTrump(String[] requestAtr) {

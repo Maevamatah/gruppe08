@@ -115,6 +115,7 @@ public class Main extends Application {
             primaryStage.setScene(leaderboardScene.getFxScene());
             primaryStage.setTitle("Bestenliste");
             networkManager.setMessageListener(leaderboardScene::handleServerMessage);
+            leaderboardScene.retrieveData();
         } else if (scene instanceof GameScenes.Scenes.CosmicEidexGameScene cosmicEidexGameScene) {
             primaryStage.setScene(cosmicEidexGameScene.getFxScene());
             primaryStage.setTitle("Cosmic Eidex Game");

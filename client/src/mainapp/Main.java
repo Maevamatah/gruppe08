@@ -126,6 +126,7 @@ public class Main extends Application {
             networkManager.setMessageListener(playerListScene::handleServerMessage);
             playerListScene.retrieveData();
         }
+        scene.retrieveData();
     }
 
     public void connect(){

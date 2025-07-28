@@ -135,6 +135,8 @@ public class NetworkManager {
 
     public void editRoom(String roomName) {sendMessage("editRoom;" + currentCookie + ";" + roomName);}
 
+    public void deleteRoom() { sendMessage("deleteRoom;" + currentCookie);}
+
     // Game methods
     public void startGame() {
         sendMessage("startGame;" + currentCookie);

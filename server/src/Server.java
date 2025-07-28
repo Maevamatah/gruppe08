@@ -467,23 +467,25 @@ public class Server {
                 sendMessage("error;missingCookie");
                 return;
             }
+
             String cookie = requestAtr[1];
             User user = cookieCheck(cookie);
             if (user == null) {
                 sendMessage("error;cookieNotFound");
-            } else {
-                Room room = Server.lobby.getRoomOfUser(user);
-                if (room == null) {
-                    sendMessage("error;roomNotFound");
-                } else if (room.getPlayerAmount() > 1) {
-                    sendMessage("error;roomNotEmpty");
-                } else {
-                    System.out.println("[" + clientAddress + "] " + user.getName() + " deleting room: " + room.getName());
-                    Server.lobby.getRooms().remove(room);
-                    sendMessage("success;deleteRoom");
-                }
+                return;
             }
+
+            Room room = Server.lobby.getRoomOfUser(user);
+            if (room == null) {
+                sendMessage("error;roomNotFound");
+                return;
+            }
+
+            System.out.println("[" + clientAddress + "] " + user.getName() + " deletes room: " + room.getName());
+            Server.lobby.deleteRoom(room);
+            sendMessage("success;deleteRoom");
         }
+
 
         private void handleEditRoom(String[] requestAtr) {
             if (requestAtr.length < 3) {

@@ -159,6 +159,9 @@ public class RoomInfoScene implements Scene {
                             case "sendChat":
                                 networkManager.getChat();
                                 break;
+                            case "deleteRoom":
+                                Main.changeScene(Main.scenes[2]);
+                                break;
                         }
                     }
                     break;

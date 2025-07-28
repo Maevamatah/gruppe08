@@ -114,7 +114,10 @@ public class EditRoomScene implements Scene {
      * Called when the user chooses to delete the room.
      */
     public void deleteRoom() {
+        networkManager.deleteRoom();
 
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, "Raum wurde gelöscht.", ButtonType.OK);
+        alert.showAndWait();
     }
     /**
      * Intended to handle logic for removing players.
@@ -130,7 +133,9 @@ public class EditRoomScene implements Scene {
     }
 
     public void sendData() {
-
+        if (name != null && !name.isBlank()) {
+            networkManager.editRoom(name);
+        }
     }
     /**
      * Cancels editing and goes back to the lobby.

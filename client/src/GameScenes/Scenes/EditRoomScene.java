@@ -113,10 +113,14 @@ public class EditRoomScene implements Scene {
         if (name != null && !name.isBlank()) {
             networkManager.sendMessage("getRoomDetails;" + networkManager.getCookie() + ";" + name);
         } else {
-            System.err.println("❌ Kein Raumname gesetzt – kann keine Raumdetails abrufen.");
+            System.err.println("Kein Raumname gesetzt.");
         }
     }
-
+    /**
+     * Handles server messages.
+     * Updates the player list with the received room data.
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         if (message.startsWith("roomDetails")) {
             String[] parts = message.split(";");
@@ -131,7 +135,9 @@ public class EditRoomScene implements Scene {
             });
         }
     }
-
+    /**
+     * Sends the updated room name to the server.
+     */
     public void sendData() {
         if (name != null && !name.isBlank()) {
             networkManager.editRoom(name);
@@ -145,7 +151,9 @@ public class EditRoomScene implements Scene {
         Alert alert = new Alert(Alert.AlertType.INFORMATION, "Raum wurde gelöscht.", ButtonType.OK);
         alert.showAndWait();
     }
-
+    /**
+     * returns back to lobby.
+     */
     public void cancel() {
         Main.changeScene(Main.scenes[2]);
     }

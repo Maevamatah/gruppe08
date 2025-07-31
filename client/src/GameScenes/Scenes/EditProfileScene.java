@@ -185,10 +185,14 @@ public class EditProfileScene implements Scene {
      * Called when the scene is shown.
      * It refreshs fields or pull in current data
      */
-    public void retrieveData() {
-        //TODO
-    }
+    public void retrieveData() {}
 
+
+    /**
+     * Handles server messages.
+     * Feedback if the profile edit was successful or not.
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         System.out.println("EditProfileScene received message: " + message);
 

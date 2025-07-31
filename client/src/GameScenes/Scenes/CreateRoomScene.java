@@ -113,7 +113,13 @@ public class CreateRoomScene implements Scene {
         // Send create room request to server
         networkManager.sendMessage(request.toString());
     }
-
+    /**
+     * Handles the response message from the server regarding the room creation.
+     * On success, switches to the lobby scene and refreshes its data.
+     * On failure, shows an error alert.
+     *
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         System.out.println("CreateRoomScene received message: " + message);
 
@@ -134,12 +140,16 @@ public class CreateRoomScene implements Scene {
         });
     }
 
+    /**
+     * Displays an error message popup.
+     * @param message the message to show
+     */
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
         alert.showAndWait();
     }
     /**
-     * Returnsto the lobby scene without saving changes.
+     * Returns to the lobby scene without saving changes.
      */
     public void cancel(){
         Main.changeScene(Main.scenes[2]);

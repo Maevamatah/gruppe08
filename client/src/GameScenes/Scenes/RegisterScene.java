@@ -183,6 +183,10 @@ public class RegisterScene implements Scene {
         // Optional
     }
 
+    /**
+     * Checks from the server message, if the registration is successful or not.
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         System.out.println("RegisterScene received message: " + message);
 

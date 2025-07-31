@@ -137,6 +137,8 @@ public class NetworkManager {
 
     public void deleteRoom() { sendMessage("deleteRoom;" + currentCookie);}
 
+    public void removePlayer(String playerName) { sendMessage("removePlayer;" + currentCookie);}
+
     // Game methods
     public void startGame() {
         sendMessage("startGame;" + currentCookie);

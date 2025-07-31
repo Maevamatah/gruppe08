@@ -1,7 +1,7 @@
 package GameScenes.Scenes;
 
-
 import GameScenes.Scene;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -9,6 +9,8 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import mainapp.Main;
 
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Scene for editing an existing game room.
@@ -19,16 +21,18 @@ public class EditRoomScene implements Scene {
     private String[] players;
     private javafx.scene.Scene fxScene;
     private mainapp.NetworkManager networkManager;
-
+    private ListView<String> playerList;
+    private TextField roomNameField;
 
     /**
-     * Builds the constructor of editing a room.
-     * Includes room name input, player list, buttons to add/remove bots, and save/delete options.
+     * Constructs the EditRoomScene for a specific room.
+     * @param roomName the name of the room to edit
      */
-    public EditRoomScene() {
-        this.name = "";
+    public EditRoomScene(String roomName) {
+        this.name = roomName != null ? roomName : "";
         this.players = new String[3];
-        this.networkManager = mainapp.Main.networkManager;
+        this.networkManager = Main.networkManager;
+        this.playerList = new ListView<>();
 
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
@@ -40,42 +44,34 @@ public class EditRoomScene implements Scene {
 
         VBox center = new VBox(10);
 
-
-        TextField roomNameField = new TextField(name);
+        roomNameField = new TextField(name);
         roomNameField.setPromptText("Raumname");
 
-
         Label playerLabel = new Label("Spieler");
-        ListView<String> playerList = new ListView<>();
-        for (String p : players) {
-            if (p != null) playerList.getItems().add(p);
-        }
 
         Button removePlayerBtn = new Button("Spieler entfernen");
         removePlayerBtn.setOnAction(e -> {
             String selected = playerList.getSelectionModel().getSelectedItem();
-            if (selected != null && !selected.startsWith("Bot")) {
+            if (selected != null) {
                 playerList.getItems().remove(selected);
+                networkManager.sendMessage("removePlayer;" + networkManager.getCookie() + ";" + selected);
             }
         });
 
-        // Bot hinzufügen
         Button addBotBtn = new Button("Bot hinzufügen");
         addBotBtn.setOnAction(e -> {
             if (!playerList.getItems().contains("Bot Nr. 1")) {
                 playerList.getItems().add("Bot Nr. 1");
-                networkManager.addBot(1); // Default medium difficulty
+                networkManager.addBot(1);
             } else if (!playerList.getItems().contains("Bot Nr. 2")) {
                 playerList.getItems().add("Bot Nr. 2");
-                networkManager.addBot(1); // Default medium difficulty
+                networkManager.addBot(1);
             }
         });
 
         VBox playerBox = new VBox(5, playerLabel, playerList, removePlayerBtn, addBotBtn);
-
         center.getChildren().addAll(new Label("Raumname:"), roomNameField, playerBox);
         root.setCenter(center);
-
 
         HBox buttons = new HBox(10);
         buttons.setAlignment(Pos.CENTER);
@@ -108,28 +104,32 @@ public class EditRoomScene implements Scene {
     public javafx.scene.Scene getScene() {
         return fxScene;
     }
-
-
     /**
-     * Called when the user chooses to delete the room.
+     * Called when the scene is shown.
+     * Should refresh displayed data
      */
-    public void deleteRoom() {
-        networkManager.deleteRoom();
-
-        Alert alert = new Alert(Alert.AlertType.INFORMATION, "Raum wurde gelöscht.", ButtonType.OK);
-        alert.showAndWait();
+    @Override
+    public void retrieveData() {
+        if (name != null && !name.isBlank()) {
+            networkManager.sendMessage("getRoomDetails;" + networkManager.getCookie() + ";" + name);
+        } else {
+            System.err.println("❌ Kein Raumname gesetzt – kann keine Raumdetails abrufen.");
+        }
     }
-    /**
-     * Intended to handle logic for removing players.
-     */
-    public void removePlayer() {
 
-    }
-    /**
-     * Intended to handle logic for adding bots.
-     */
-    public void addBot() {
+    public void handleServerMessage(String message) {
+        if (message.startsWith("roomDetails")) {
+            String[] parts = message.split(";");
+            List<String> players = new ArrayList<>();
+            for (int i = 1; i < parts.length; i++) {
+                players.add(parts[i]);
+            }
 
+            Platform.runLater(() -> {
+                playerList.getItems().clear();
+                playerList.getItems().addAll(players);
+            });
+        }
     }
 
     public void sendData() {
@@ -138,16 +138,16 @@ public class EditRoomScene implements Scene {
         }
     }
     /**
-     * Cancels editing and goes back to the lobby.
+     * Called when the user chooses to delete the room.
      */
+    public void deleteRoom() {
+        networkManager.deleteRoom();
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, "Raum wurde gelöscht.", ButtonType.OK);
+        alert.showAndWait();
+    }
+
     public void cancel() {
         Main.changeScene(Main.scenes[2]);
     }
-    /**
-     * Called when the scene is shown.
-     * Should refresh displayed data
-     */
-    public void retrieveData() {
-
-    }
 }
+

@@ -2,6 +2,7 @@ package mainapp;
 
 import GameScenes.Scene;
 import GameScenes.Scenes.RoomInfoScene;
+import GameScenes.Scenes.EditRoomScene;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -56,7 +57,7 @@ public class Main extends Application {
         scenes[3] = new GameScenes.Scenes.EditProfileScene();
         scenes[4] = new GameScenes.Scenes.CreateRoomScene();
         scenes[5] = new GameScenes.Scenes.RoomInfoScene(null);
-        scenes[6] = new GameScenes.Scenes.EditRoomScene();
+        scenes[6] = new GameScenes.Scenes.EditRoomScene("");
         scenes[7] = new GameScenes.Scenes.LeaderboardScene();
         scenes[8] = new GameScenes.Scenes.CosmicEidexGameScene();
         scenes[9] = new GameScenes.Scenes.PlayerListScene();
@@ -113,6 +114,8 @@ public class Main extends Application {
         } else if (scene instanceof GameScenes.Scenes.EditRoomScene editRoomScene) {
             primaryStage.setScene(editRoomScene.getScene());
             primaryStage.setTitle("Spielraum bearbeiten");
+            networkManager.setMessageListener(editRoomScene::handleServerMessage);
+            editRoomScene.retrieveData();
         } else if (scene instanceof GameScenes.Scenes.LeaderboardScene leaderboardScene) {
             primaryStage.setScene(leaderboardScene.getFxScene());
             primaryStage.setTitle("Bestenliste");
@@ -129,6 +132,15 @@ public class Main extends Application {
             playerListScene.retrieveData();
         }
         scene.retrieveData();
+    }
+
+    /**
+     * Opens the EditRoomScene for a given room name.
+     * @param roomName name of the room to edit
+     */
+    public static void openEditRoomScene(String roomName) {
+        scenes[6] = new EditRoomScene(roomName);
+        changeScene(scenes[6]);
     }
 
     public void connect(){

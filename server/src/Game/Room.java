@@ -202,6 +202,22 @@ public class Room {
         return false;
     }
 
+    public boolean removePlayerByName(String name) {
+        for (int i = 0; i < players.length; i++) {
+            Player p = players[i];
+            if (p != null) {
+                if (p instanceof Bot && name.startsWith("Bot")) {
+                    players[i] = null;
+                    return true;
+                } else if (p.getUser() != null && p.getUser().getName().equals(name)) {
+                    players[i] = null;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean addPlayer(Player player) {
         for (int i = 0; i < players.length; i++) {
             if (players[i] == null) {

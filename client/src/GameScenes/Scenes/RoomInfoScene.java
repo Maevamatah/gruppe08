@@ -106,7 +106,7 @@ public class RoomInfoScene implements Scene {
     }
 
     public void edit() {
-        Main.changeScene(Main.scenes[6]); // EditRoomScene
+        Main.openEditRoomScene(name);
     }
 
     public void enter() {

@@ -322,6 +322,7 @@ public class Server {
                 case "sendChat" -> handleSendChat(requestAtr);
                 case "playerList" -> handlePlayerList(requestAtr);
                 case "addBot" -> handleAddBot(requestAtr);
+                case "removePlayer" -> handleRemovePlayer(requestAtr);
                 case "getRooms" -> handleGetRooms(requestAtr);
                 case "startGame" -> handleStartGame(requestAtr);
                 case "setTrump" -> handleSetTrump(requestAtr);
@@ -909,11 +910,24 @@ public class Server {
                 }
             }
         }
-        /**
-         * Handles a request to get the list of all availble game rooms
-         * protocol: getRooms;{cookie}
-         * @param requestAtr The parsed request array.
-         */
+
+        private void handleRemovePlayer(String[] requestAtr) {
+            if (requestAtr.length < 3) {
+                sendMessage("error;missingParameters");
+                return;
+            }
+            String cookie = requestAtr[1];
+            String playerName = requestAtr[2];
+            User user = cookieCheck(cookie);
+            Room room = lobby.getRoomOfUser(user);
+            if (room != null) {
+                room.removePlayerByName(playerName);
+                sendMessage("success;removePlayer");
+            } else {
+                sendMessage("error;roomNotFound");
+            }
+        }
+
         private void handleGetRooms(String[] requestAtr) {
             if (requestAtr.length < 2) {
                 sendMessage("error;missingCookie");

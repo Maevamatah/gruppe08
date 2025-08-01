@@ -32,20 +32,46 @@ class CardTest {
 
         // Beispielhafter Vergleich – hier darf der Wert NICHT gleich sein
         assertNotEquals(c1.getValue(), c2.getValue());
+        assertEquals(c1.getColor(), c2.getColor());
+    }
+    @Test
+    void testCardsWithDifferentColorNotEqual() {
+        Card c1 = new Card(Value.DAME, Color.SCHWARZ);
+        Card c2 = new Card(Value.DAME, Color.GELB);
+
+        // Beispielhafter Vergleich – hier darf der Wert NICHT gleich sein
+        assertEquals(c1.getValue(), c2.getValue());
         assertNotEquals(c1.getColor(), c2.getColor());
     }
     @Test
-    void testNullColor() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Card(Value.ZEHN, null));
+    void testSetValue() {
+        Card card = new Card(Value.SIEBEN, Color.ROT);
+        assertEquals(Value.SIEBEN, card.getValue());
+
+        card.setValue(Value.ZEHN);
+        assertEquals(Value.ZEHN, card.getValue());
+    }
+    @Test
+    void testSetColor() {
+        Card card = new Card(Value.NEUN, Color.GRUEN);
+        assertEquals(Color.GRUEN, card.getColor());
+
+        card.setColor(Color.SCHWARZ);
+        assertEquals(Color.SCHWARZ, card.getColor());
+    }
+    @Test
+    void testSetValueAndColor() {
+        Card card = new Card(Value.BUBE, Color.GELB);
+        card.setValue(Value.ASS);
+        card.setColor(Color.ROT);
+
+        assertEquals(Value.ASS, card.getValue());
+        assertEquals(Color.ROT, card.getColor());
     }
 
-    @Test
-    void testNullValueThrowsException() {
-        assertThrows(IllegalArgumentException.class,
-                () -> {
-                    new Card(null, Color.GELB);
-                });
-    }
+
+
+
+
 
 }

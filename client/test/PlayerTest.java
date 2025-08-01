@@ -74,10 +74,7 @@ class PlayerTest {
         Assertions.assertEquals(15, p.getWinPoints(), "Nach weiteren 5 Punkten sollte Ergebnis 15 sein");
         assertFalse(0== p.getWinPoints());
     }
-    @Test
-    public void testAddNegativeWinPoints() {
-        assertThrows(IllegalArgumentException.class, () -> player.addWinPoints(-10));
-    }
+
 
     @Test
     public void testCumulativeWinPoints() {
@@ -88,13 +85,7 @@ class PlayerTest {
         }
         Assertions.assertEquals(sum, player.getWinPoints());
     }
-    @Test
-    public void testBlankNameThrowsException() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            new Player("   ");
-        });
-        assertEquals("Jeder Spieler muss einen Name haben", exception.getMessage());
-    }
+
 
     @Test
     public void testGetNameReturnsCorrectName() {

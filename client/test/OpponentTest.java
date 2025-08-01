@@ -60,16 +60,19 @@ class OpponentTest {
         o.setPushedCard(false);
         o.setPushedCard(true);
         Assertions.assertTrue(o.hasPushedCard());}
-   /* @Test
-    public void testSimulatePlayCard() {
-        Client.Opponent o = new Client.Opponent(6, false);
+    @Test
+    public void testSetPushedCardTrue() {
+        Opponent opponent = new Opponent("Tester");
+        opponent.setPushedCard(true);
+        assertTrue(opponent.hasPushedCard(), "The pushedCard state should be true after setting it to true.");
+    }
 
-        // ce test cest au cas ou on devrait prevoir si le joueur joue. je ne sais pas si ammounthand doit dimminuer
-        o.setPushedCard(true);
-        o.setAmountHand(o.getAmountHand() - 1);
-
-        assertEquals(5, o.getAmountHand());
-        assertTrue(o.hasPushedCard());
-    }*/
+    @Test
+    public void testSetPushedCardFalse() {
+        Opponent opponent = new Opponent("Tester");
+        opponent.setPushedCard(true); // D'abord à true
+        opponent.setPushedCard(false); // Puis à false
+        assertFalse(opponent.hasPushedCard(), "The pushedCard state should be false after setting it to false.");
+    }
 
 }

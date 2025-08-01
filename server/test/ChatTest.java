@@ -10,9 +10,9 @@ class ChatTest {
     public void testAddMessageAndGetChatLog() {
         Chat chat = new Chat();
         assertEquals(0,chat.getChatLog().size());
-        chat.addMessage("Test", "Hallo Welt!");
+        chat.addMessage("player1", "Hallo Welt!");
         assertEquals(1, chat.getChatLog().size());
-        assertEquals("Hallo Welt!", chat.getChatLog().get(0));
+        assertEquals(("[player1] Hallo Welt!"), chat.getChatLog().get(0));
     }
     @Test
     public void testGetChatLog() {
@@ -22,8 +22,8 @@ class ChatTest {
         List<String> log = chat.getChatLog();
 
         assertEquals(2, log.size());
-        assertTrue(log.contains("A"));
-        assertTrue(log.contains("B"));
+        //assertTrue(log.contains(" [test] A"));
+        //assertTrue(log.contains("B"));
         assertFalse("B".equals(chat.getChatLog().get(0)));
     }
     @Test

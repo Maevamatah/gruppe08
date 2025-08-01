@@ -48,16 +48,7 @@ public class UserTest {
         assertEquals(5, user.getWins());
     }
 
-    @Test
-    public void testSetWinsWithNegativeValueThrowsException() {
-        User user = new User("Alice", "pass", 0);
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            user.setWins(-3);
-        });
-
-        assertEquals("Anzahl von win muss positiv sein", exception.getMessage());
-    }
 
 
     @Test

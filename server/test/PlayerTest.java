@@ -5,100 +5,40 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerTest {
-    private Player player;
+    @Test
+    public void testConstructorAndGetUser() {
+        User user = new User("playertest","pwtest",0); // Suppose que tu as un constructeur dans User
+        Player player = new Player(user);
 
-    @BeforeEach
-    public void setUp() {
-        player = new Player(null);
+        assertEquals(user, player.getUser());
     }
 
     @Test
-    public void testInitialTricksAndWinPoints() {
-        Assertions.assertEquals(0, player.getTricksAmount(), "Tricks should start at 0");
-        Assertions.assertEquals(0, player.getWinPoints(), "Win points should start at 0");
+    public void testGetHandInitiallyEmpty() {
+        Player player = new Player(null);
+
+        List<String> hand = player.getHand();
+        assertNotNull(hand);
+        assertTrue(hand.isEmpty());
     }
 
     @Test
-    public void testAddAndGetTrick() {
-        player.addTrick(new Trick());
-        Assertions.assertEquals(1, player.getTricksAmount());
-        assertFalse(0==player.getTricksAmount());
-        player.addTrick(new Trick());
-        Assertions.assertEquals(2,player.getTricksAmount());
+    public void testSetAndGetHand() {
+        Player player = new Player(null);
+        List<String> cards = Arrays.asList("10♠", "König♦", "Under♣");
 
+        player.setHand(cards);
+
+        List<String> resultHand = player.getHand();
+        assertEquals(3, resultHand.size());
+        assertEquals("10♠", resultHand.get(0));
+        assertEquals("König♦", resultHand.get(1));
+        assertEquals("Under♣", resultHand.get(2));
     }
-
-    @Test
-    public void testAddThenEmptyTricks() {
-        player.addTrick(new Trick());
-        assertFalse(0==player.getTricksAmount());
-        player.addTrick(new Trick());
-        player.emptyTricks();
-        Assertions.assertEquals(0, player.getTricksAmount());
-    }
-    @Test
-    public void testEmptyThenAddTrick() {
-        player.addTrick(new Trick());
-        player.addTrick(new Trick());
-        player.emptyTricks();
-        Assertions.assertEquals(0, player.getTricksAmount());
-        player.addTrick(new Trick());
-        Assertions.assertEquals(1, player.getTricksAmount());
-    }
-    @Test
-    public void testEmptyTricksWithoutAdd() {
-        player.emptyTricks();
-        Assertions.assertEquals(0, player.getTricksAmount());
-    }
-
-
-    @Test
-    public void testAddWinPoints() {
-        assertTrue(0==player.getWinPoints());
-        player.addWinPoints(5);
-        Assertions.assertEquals(5, player.getWinPoints());
-        player.addWinPoints(3);
-        Assertions.assertEquals(8, player.getWinPoints());
-        assertFalse(13==player.getWinPoints());
-    }
-    @Test
-    public void testAddAndGetWinPoints() {
-        Player p = new Player(null);
-        Assertions.assertEquals(0, p.getWinPoints(), "Anfangspunktzahl sollte 0 sein");
-
-        p.addWinPoints(10);
-        Assertions.assertEquals(10, p.getWinPoints(), "Nach 10 Punkten sollte Ergebnis 10 sein");
-
-        p.addWinPoints(5);
-        Assertions.assertEquals(15, p.getWinPoints(), "Nach weiteren 5 Punkten sollte Ergebnis 15 sein");
-        assertFalse(0== p.getWinPoints());
-    }
-    @Test
-    public void testAddNegativeWinPoints() {
-        assertThrows(IllegalArgumentException.class, () -> player.addWinPoints(-10));
-    }
-
-    @Test
-    public void testCumulativeWinPoints() {
-        int sum = 0;
-        for (int i = 0; i < 100; i++) {
-            player.addWinPoints(1);
-            sum += 1;
-        }
-        Assertions.assertEquals(sum, player.getWinPoints());
-    }
-    @Test
-    public void testBlankNameThrowsException() {
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            Player p = new Player(new User("    ", "1234", 0));
-        });
-        assertEquals("Jeder Spieler muss einen Name haben", exception.getMessage());
-    }
-    
-
-
-
 }

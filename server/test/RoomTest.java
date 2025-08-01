@@ -1,4 +1,13 @@
-import Game.Card.Card;
+
+import Game.Players.Player;
+import Game.Players.Bot;
+import Administration.User;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;import Game.Card.Card;
+import Game.Chat;
 import Game.Players.Bot;
 import Game.Room;
 import Game.Players.Player;
@@ -11,144 +20,150 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RoomTest {
-    private Room room;
-    private Player player1;
-    private Player player2;
-    private Player player3;
-    private Bot bot1;
-    private Bot bot2;
-    Card[] hand4 = new Card[12];
-
-    @BeforeEach
-    public void setUp() {
-        room = new Room("TestRoom");
-        Card[] hand1 = new Card[12];
-        Card[] hand2 = new Card[12];
-        Card[] hand3 = new Card[12];
-
-        player1 = new Player(null);
-        player1.setHand(hand1);
-        player2 = new Player(null);
-        player2.setHand(hand2);
-        player3 = new Player(null);
-        player3.setHand(hand3);
-        bot1 = new Bot(room);
-        bot2 = new Bot( room);
-    }
-
     @Test
-    public void testRoomName() {
-        assertEquals("TestRoom", room.getName());
-
-    }
-
-    @Test
-    public void testAddPlayerSuccess() {
-        assertTrue(room.addPlayer(player1));
-        assertTrue(room.addPlayer(player2));
-        assertTrue(room.addPlayer(player3));
-    }
-
-    @Test
-    public void testAddPlayerFailsWhenFull() {
-        room.addPlayer(player1);
-        room.addPlayer(player2);
-        room.addPlayer(player3);
-        Player extraPlayer = new Player(null);
-        extraPlayer.setHand(hand4);
-        assertFalse(room.addPlayer(extraPlayer));
-    }
-    @Test
-    public void testAddSamePlayerTwiceFails() {
-        assertTrue(room.addPlayer(player1));
-        assertFalse(room.addPlayer(player1), "Le même joueur ne peut pas être ajouté deux fois");
-    }
-
-
-    @Test
-    public void testGetPlayerAmount() {
-        assertEquals(0, room.getPlayerAmount());
-        room.addPlayer(player1);
-        assertEquals(1, room.getPlayerAmount());
+    public void testAddPlayer() {
+        Room room = new Room("test");
+        Player player = new Player(new User("player1","pw1",0));
+        assertTrue(room.addPlayer(player));
     }
 
     @Test
     public void testRemovePlayer() {
-        room.addPlayer(player1);
-        assertTrue(room.removePlayer(player1));
-        assertEquals(0, room.getPlayerAmount());
+        Room room = new Room("test");
+        Player player = new Player(new User("player1","pw1",0));
+        room.addPlayer(player);
+        assertTrue(room.removePlayer(player));
     }
 
     @Test
-    public void testRemoveNonexistentPlayer() {
-        assertFalse(room.removePlayer(player1));
+    public void testRemovePlayerByName() {
+        Room room = new Room("test");
+        Player player = new Player(new User("player1","pw1",0));
+        room.addPlayer(player);
+        assertTrue(room.removePlayerByName("Bob"));
     }
 
     @Test
-    public void testAddBotsSuccess() {
-        assertTrue(room.addBot(bot1));
-        assertTrue(room.addBot(bot2));
-    }
-
-    @Test
-    public void testAddBotFailsWhenFull() {
-        room.addBot(bot1);
-        room.addBot(bot2);
-        assertFalse(room.addBot(new Bot(room)));
+    public void testAddBot() {
+        Room room = new Room("test");
+        assertTrue(room.addBot(0));
     }
 
     @Test
     public void testStartGame() {
-        room.addPlayer(player1);
-        room.addPlayer(player2);
-        room.addPlayer(player3);
+        Room room = new Room("test");
+        room.addPlayer(new Player(new User("player1","pw1",0)));
+        room.addPlayer(new Player(new User("player2","pw2",0)));
+        room.addBot(1);
         assertTrue(room.startGame());
     }
 
     @Test
-    public void testStartGameFailsIfNotEnoughPlayers() {
-        room.addPlayer(player1);
-        assertFalse(room.startGame());
+    public void testGetPlayerAmount() {
+        Room room = new Room("test");
+        room.addPlayer(new Player(new User("player1","pw1",0)));
+        assertEquals(1, room.getPlayerAmount());
     }
 
     @Test
-    public void testTrumpSetterGetter() {
-        Card trump = new Card(Value.ASS, Color.ROT);
-        room.setTrump(trump);
-        assertEquals(trump, room.getTrump());
+    public void testGetHumanPlayerAmount() {
+        Room room = new Room("test");
+        room.addPlayer(new Player(new User("player1","pw1",0)));
+        room.addBot(0);
+        assertEquals(1, room.getHumanPlayerAmount());
     }
 
     @Test
-    public void testCurrentTrickSetterGetter() {
+    public void testGetPlayerNames() {
+        Room room = new Room("test");
+        room.addPlayer(new Player(new User("player1","pw1",0)));
+        room.addBot(1);
+        String[] names = room.getPlayerNames();
+        assertEquals("A", names[0]);
+        assertTrue(names[1].startsWith("Bot"));
+    }
+
+    @Test
+    public void testIsCurrentPlayerBot() {
+        Room room = new Room("test");
+        room.addPlayer(new Player(new User("player1","pw1",0)));
+        room.addPlayer(new Player(new User("player2","pw2",0)));
+        room.addBot(1);
+        room.setCurrentPlayerIndex(2);
+        assertTrue(room.isCurrentPlayerBot());
+    }
+
+    @Test
+    public void testSetAndGetTrumpSuit() {
+        Room room = new Room("test");
+        room.setTrumpSuit("♠");
+        assertEquals("♠", room.getTrumpSuit());
+    }
+
+    @Test
+    public void testSetAndGetGameState() {
+        Room room = new Room("test");
+        room.setGameState("playing");
+        assertEquals("playing", room.getGameState());
+    }
+
+    @Test
+    public void testSetAndGetCurrentPlayerIndex() {
+        Room room = new Room("test");
+        room.setCurrentPlayerIndex(2);
+        assertEquals(2, room.getCurrentPlayerIndex());
+    }
+
+    @Test
+    public void testSetAndGetTricksPlayed() {
+        Room room = new Room("test");
+        room.setTricksPlayed(5);
+        assertEquals(5, room.getTricksPlayed());
+    }
+
+    @Test
+    public void testSetAndGetDeck() {
+        Room room = new Room("test");
+        room.setDeck(List.of("10♠", "9♣"));
+        assertEquals(2, room.getDeck().size());
+    }
+
+    @Test
+    public void testSetAndGetScores() {
+        Room room = new Room("test");
+        room.setScores(new int[]{1, 2, 3});
+        assertArrayEquals(new int[]{1, 2, 3}, room.getScores());
+    }
+
+    @Test
+    public void testSetAndGetPlayers() {
+        Room room = new Room("test");
+        Player[] players = new Player[3];
+        room.setPlayers(players);
+        assertEquals(3, room.getPlayers().length);
+    }
+
+    @Test
+    public void testSetAndGetCurrentTrick() {
+        Room room = new Room("test");
         Trick trick = new Trick();
         room.setCurrentTrick(trick);
         assertEquals(trick, room.getCurrentTrick());
     }
 
     @Test
-    public void testGetPlayersIsCopy() {
-        room.addPlayer(player1);
-        Player[] players = room.getPlayers();
-        players[0] = null;
-        assertEquals(1, room.getPlayerAmount(), "Modifying the returned array shouldn't affect the internal players");
+    public void testSetAndGetName() {
+        Room room = new Room("test");
+        room.setName("newName");
+        assertEquals("newName", room.getName());
     }
 
-    /*@Test
-    public void testGetBotsIsCopy() {
-        room.addBot(bot1);
-        Bot[] bots = room.getBots();
-        bots[0] = null;
-        // ici, tu peux vérifier que l’original est toujours intact si nécessaire
-    }*/
-
     @Test
-    public void testAddBotsWithExistingPlayers() {
-        room.addPlayer(player1);
-        room.addPlayer(player2);
-
-        assertTrue(room.addBot(bot1));
-        assertTrue(room.addBot(bot2));
-        assertEquals(2, room.getBots().length);
+    public void testSetAndGetChat() {
+        Room room = new Room("test");
+        Chat chat = new Chat();
+        room.setChat(chat);
+        assertEquals(chat, room.getChat());
     }
 
 }

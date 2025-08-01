@@ -121,7 +121,10 @@ public class LoginScene implements Scene {
         // wechsel zu register
         registerButton.setOnAction(e -> register());
     }
-
+    /**
+     * Checks from the server message, if the login is successful or not.
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         System.out.println("LoginScene received message: " + message);
         System.out.println("isSuccess check: " + NetworkManager.isSuccess(message));

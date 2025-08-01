@@ -14,6 +14,9 @@ import javafx.util.Duration;
 import mainapp.Main;
 import mainapp.NetworkManager;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class CosmicEidexGameScene implements Scene {
@@ -156,15 +159,15 @@ public class CosmicEidexGameScene implements Scene {
         chooseTrumpButton = new Button("Choose Trump Suit");
         chooseTrumpButton.setStyle("-fx-font-size: 14; -fx-background-color: #4ECDC4; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10;");
         chooseTrumpButton.setOnAction(e -> showTrumpChoiceDialog());
-        chooseTrumpButton.setDisable(false);
+        chooseTrumpButton.setDisable(true);
 
         startGameButton = new Button("Start Game");
         startGameButton.setStyle("-fx-font-size: 14; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10;");
         startGameButton.setOnAction(e -> startGame());
-        startGameButton.setDisable(false);
+        startGameButton.setDisable(true);
 
         handButtonBox.getChildren().addAll(chooseTrumpButton, startGameButton, leaveGameButton);
-        bottomVBox.getChildren().addAll(handButtonBox);
+        bottomVBox.getChildren().add(handButtonBox);
         rootPane.setBottom(bottomVBox);
 
         statusLabel = new Label("Waiting for game to start...");
@@ -182,19 +185,6 @@ public class CosmicEidexGameScene implements Scene {
         checkRoomOwner();
         networkManager.getGameState();
         networkManager.getPlayerHand();
-        
-        // Set up periodic bot move checking
-        Timeline botMoveTimer = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            if (gameStarted && isMyTurn() && !trumpChosen) {
-                // It's my turn to choose trump
-                System.out.println("My turn to choose trump");
-            } else if (gameStarted && isMyTurn() && trumpChosen) {
-                // It's my turn to play a card
-                System.out.println("My turn to play a card");
-            }
-        }));
-        botMoveTimer.setCycleCount(Timeline.INDEFINITE);
-        botMoveTimer.play();
     }
 
     private void startGame() {
@@ -518,6 +508,12 @@ public void handleServerMessage(String message) {
                 System.out.println("Handling playerInfo message");
                 handlePlayerInfo(parts);
                 break;
+            case "success":
+                if (parts.length > 1 && parts[1].equals("playCard")) {
+                    networkManager.getGameState();
+                    networkManager.getPlayerHand();
+                }
+                break;
             case "error":
                 String errorMsg = parts.length > 1 ? parts[1] : "Unknown error";
                 System.out.println("Handling error message: " + errorMsg);
@@ -649,6 +645,7 @@ public void handleServerMessage(String message) {
 
     private void handleGameOver(String[] parts) {
         gameStarted = false;
+        System.out.println("Handling game over with parts: " + String.join(";", parts)); // Added logging
         String winnerText;
         if (parts.length == 2) {
             int winnerIdx = Integer.parseInt(parts[1]);
@@ -660,7 +657,7 @@ public void handleServerMessage(String message) {
             }
             winnerText = "Tie between: " + String.join(", ", winners);
         }
-        
+
         // Show final scores with better formatting
         StringBuilder finalScoreText = new StringBuilder("🏆 FINAL SCORES 🏆\n");
         finalScoreText.append("═══════════════════\n");

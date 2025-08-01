@@ -52,20 +52,21 @@ public class EditRoomScene implements Scene {
         Button removePlayerBtn = new Button("Spieler entfernen");
         removePlayerBtn.setOnAction(e -> {
             String selected = playerList.getSelectionModel().getSelectedItem();
-            if (selected != null) {
+            if (selected != null && !selected.startsWith("Bot")) {
                 playerList.getItems().remove(selected);
                 networkManager.sendMessage("removePlayer;" + networkManager.getCookie() + ";" + selected);
             }
         });
 
+        // Bot hinzufügen
         Button addBotBtn = new Button("Bot hinzufügen");
         addBotBtn.setOnAction(e -> {
             if (!playerList.getItems().contains("Bot Nr. 1")) {
                 playerList.getItems().add("Bot Nr. 1");
-                networkManager.addBot(1);
+                networkManager.addBot(1); // Default medium difficulty
             } else if (!playerList.getItems().contains("Bot Nr. 2")) {
                 playerList.getItems().add("Bot Nr. 2");
-                networkManager.addBot(1);
+                networkManager.addBot(1); // Default medium difficulty
             }
         });
 
@@ -113,10 +114,14 @@ public class EditRoomScene implements Scene {
         if (name != null && !name.isBlank()) {
             networkManager.sendMessage("getRoomDetails;" + networkManager.getCookie() + ";" + name);
         } else {
-            System.err.println("❌ Kein Raumname gesetzt – kann keine Raumdetails abrufen.");
+            System.err.println("Kein Raumname gesetzt.");
         }
     }
-
+    /**
+     * Handles server messages.
+     * Updates the player list with the received room data.
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         if (message.startsWith("roomDetails")) {
             String[] parts = message.split(";");
@@ -131,7 +136,9 @@ public class EditRoomScene implements Scene {
             });
         }
     }
-
+    /**
+     * Sends the updated room name to the server.
+     */
     public void sendData() {
         if (name != null && !name.isBlank()) {
             networkManager.editRoom(name);
@@ -145,7 +152,9 @@ public class EditRoomScene implements Scene {
         Alert alert = new Alert(Alert.AlertType.INFORMATION, "Raum wurde gelöscht.", ButtonType.OK);
         alert.showAndWait();
     }
-
+    /**
+     * returns back to lobby.
+     */
     public void cancel() {
         Main.changeScene(Main.scenes[2]);
     }

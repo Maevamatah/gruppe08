@@ -165,7 +165,11 @@ public class LeaderboardScene implements Scene {
         Main.networkManager.sendMessage("getLeaderboard;" + Main.networkManager.getCookie());
     }
 
-
+    /**
+     * Handles server messages.
+     * Updates leaderboard with the received player data.
+     * @param message sent by the server.
+     */
     public void handleServerMessage(String message) {
         System.out.println("LeaderboardScene received message: " + message);
 
@@ -188,37 +192,4 @@ public class LeaderboardScene implements Scene {
         }
     }
 
-    private void updatePlayerList(String[] parts) {
-        players.clear();
-        wins.clear();
-
-        // Parse player list from server
-        // Format: playerList;player1;wins1;player2;wins2;...
-        for (int i = 1; i < parts.length; i += 2) {
-            if (i + 1 < parts.length) {
-                String playerName = parts[i];
-                try {
-                    int playerWins = Integer.parseInt(parts[i + 1]);
-                    players.add(playerName);
-                    wins.add(playerWins);
-                } catch (NumberFormatException e) {
-                    // Skip invalid entries
-                }
-            }
-        }
-
-        // Update table
-        table.getItems().clear();
-        List<PlayerEntry> entries = new ArrayList<>();
-        for (int i = 0; i < players.size(); i++) {
-            entries.add(new PlayerEntry(players.get(i), wins.get(i)));
-        }
-        entries.sort(Comparator.comparingInt(PlayerEntry::getWins).reversed());
-        table.getItems().addAll(entries);
-    }
-
-    private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
-        alert.showAndWait();
-    }
 }

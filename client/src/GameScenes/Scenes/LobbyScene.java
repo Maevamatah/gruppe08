@@ -18,6 +18,11 @@ import mainapp.NetworkManager;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Scene shown after successful login.
+ * Displays the list of available game rooms, chat interface, and navigation to other parts of the application.
+ */
 public class LobbyScene implements Scene {
     private Chat chat;
     private TableView<RoomEntry> roomTable;
@@ -26,6 +31,10 @@ public class LobbyScene implements Scene {
     private TextArea chatArea;
     private ObservableList<RoomEntry> roomEntries = FXCollections.observableArrayList();
 
+    /**
+     * Constructs the lobby scene UI, including the room list table, chat area,
+     * and navigation buttons.
+     */
     public LobbyScene() {
         this.chat = new Chat();
         this.networkManager = Main.networkManager;
@@ -43,7 +52,8 @@ public class LobbyScene implements Scene {
         chatInput.setOnAction(e -> {
             String message = chatInput.getText().trim();
             if (!message.isEmpty()) {
-                Main.networkManager.sendChatMessage(message);
+                networkManager.sendChatMessage(message);
+                updateChatDisplay();
                 chatInput.clear();
             }
         });
@@ -154,7 +164,9 @@ public class LobbyScene implements Scene {
         // Request initial data
         retrieveData();
     }
-
+    /**
+     * Updates chat view based on current chat log.
+     */
     private void updateChatDisplay() {
         StringBuilder sb = new StringBuilder();
         for (String msg : chat.getChatlog()) {
@@ -168,6 +180,9 @@ public class LobbyScene implements Scene {
         private final javafx.beans.property.SimpleStringProperty name;
         private final javafx.beans.property.SimpleStringProperty playerCount;
 
+        /**
+         * Represents a row in the room table.
+         */
         public RoomEntry(String name, String playerCount) {
             this.name = new javafx.beans.property.SimpleStringProperty(name);
             this.playerCount = new javafx.beans.property.SimpleStringProperty(playerCount);
@@ -182,6 +197,10 @@ public class LobbyScene implements Scene {
         }
     }
 
+    /**
+     * Handles messages received from the server to update the UI.
+     * @param message the message from the server
+     */
     public void handleServerMessage(String message) {
         Platform.runLater(() -> {
             String[] parts = NetworkManager.parseMessage(message);
@@ -212,7 +231,10 @@ public class LobbyScene implements Scene {
             }
         });
     }
-
+    /**
+     * Updates room table based on server data.
+     * @param parts parsed message parts
+     */
     private void updateRoomList(String[] parts) {
         roomEntries.clear();
         for (int i = 1; i < parts.length; i += 2) {
@@ -221,7 +243,10 @@ public class LobbyScene implements Scene {
             }
         }
     }
-
+    /**
+     * Updates local chat object and chat view.
+     * @param parts parsed chatlog message
+     */
     private void updateChatFromServer(String[] parts) {
         Platform.runLater(() -> {
             for (int i = 1; i < parts.length; i++) {
@@ -231,34 +256,56 @@ public class LobbyScene implements Scene {
         });
     }
 
+    /**
+     * Request for chat and room data.
+     */
     private void loadRoomsFromServer() {
         networkManager.getRooms();
         networkManager.getChat();
     }
 
+    /**
+     * Returns the JavaFX scene object of the lobby for display.
+     * @return JavaFX scene instance for the lobby
+     */
     public javafx.scene.Scene getFxScene() {
         return fxScene;
     }
 
+    /**
+     * Sends logout request and changes to login screen.
+     */
     public void logout() {
         networkManager.logout();
         Main.changeScene(Main.scenes[0]); // LoginScene
     }
 
+    /**
+     * Changes to create room screen.
+     */
     public void createRoom() {
         Main.changeScene(Main.scenes[4]); // CreateRoomScene
     }
 
+    /**
+     * Changes to leaderboard screen.
+     */
     public void openLeaderboard() {
         Main.changeScene(Main.scenes[7]); // LeaderboardScene
         ((LeaderboardScene) Main.scenes[7]).retrieveData();
     }
 
+    /**
+     * Changes to edit profile screen.
+     */
     public void openEditProfile() {
         Main.changeScene(Main.scenes[3]); // EditProfileScene
         ((EditProfileScene) Main.scenes[3]).retrieveData();
     }
 
+    /**
+     * Joins selected room.
+     */
     public void joinGame() {
         RoomEntry selected = roomTable.getSelectionModel().getSelectedItem();
         if (selected != null) {
@@ -284,6 +331,9 @@ public class LobbyScene implements Scene {
         }
     }
 
+    /**
+     * If a room is selected, changes to room info screen of the selected room.
+     */
     private void openRoomDetails() {
         RoomEntry selected = roomTable.getSelectionModel().getSelectedItem();
         if (selected != null) {
@@ -293,11 +343,18 @@ public class LobbyScene implements Scene {
         }
     }
 
+    /**
+     * Generates error pop up.
+     * @param message displayed text on pop up.
+     */
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
         alert.showAndWait();
     }
 
+    /**
+     * Changes to player online screen.
+     */
     public void playerList(){
         GameScenes.Scenes.PlayerListScene scene = (GameScenes.Scenes.PlayerListScene) Main.scenes[9];
         scene.retrieveData();

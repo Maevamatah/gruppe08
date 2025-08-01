@@ -11,15 +11,37 @@ import javafx.scene.text.Font;
 import mainapp.Main;
 import mainapp.NetworkManager;
 
+/**
+ * Scene displaying information about a specific game room.
+ * Shows player list, room name, chat interface, and provides options to join, leave, edit or start the game.
+ */
 public class RoomInfoScene implements Scene {
     private Chat chat;
+
+    /** JavaFX scene instance. */
     private javafx.scene.Scene fxScene;
+
+    /** Name of the room being displayed. */
     private String name;
+
+    /** Network manager for server communication. */
     private NetworkManager networkManager;
+
+    /** GUI component listing current room players. */
     private ListView<String> playerList;
+
+    /** Chat display area. */
     private TextArea chatArea;
+
+    /** TextField displaying the room name. */
     private TextField roomNameField;
 
+    /**
+     * Sets up the UI to show room name, player list, chat, and action buttons.
+     * Some test data is used here temporarily to simulate real players.
+     *
+     * @param name The name of the room to display
+     */
     public RoomInfoScene(String name) {
         this.chat = new Chat();
         this.name = name;
@@ -28,11 +50,13 @@ public class RoomInfoScene implements Scene {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
 
+        // Room title
         Label title = new Label("Spielraum Info");
         title.setFont(new Font(18));
         BorderPane.setAlignment(title, Pos.CENTER);
         root.setTop(title);
 
+        // Room and player info
         VBox center = new VBox(10);
         roomNameField = new TextField(name);  // Raumname dynamisch anzeigen
         roomNameField.setEditable(false);
@@ -40,6 +64,7 @@ public class RoomInfoScene implements Scene {
 
         HBox infoArea = new HBox(10);
 
+        // Chat area
         VBox playerBox = new VBox(5);
         Label playerTitle = new Label("Spieler");
         playerList = new ListView<>();
@@ -50,6 +75,7 @@ public class RoomInfoScene implements Scene {
 
         playerBox.getChildren().addAll(playerCount, playerTitle, playerList);
 
+        // Chat
         VBox chatBox = new VBox(5);
         Label chatTitle = new Label("Chat");
         chatArea = new TextArea();
@@ -76,6 +102,7 @@ public class RoomInfoScene implements Scene {
         center.getChildren().addAll(roomNameField, infoArea);
         root.setCenter(center);
 
+        // Buttons for room actions
         VBox buttonBox = new VBox(10);
         buttonBox.setAlignment(Pos.CENTER_RIGHT);
 
@@ -101,33 +128,57 @@ public class RoomInfoScene implements Scene {
         fxScene = new javafx.scene.Scene(root, 550, 400);
     }
 
+
+    /**
+     * Returns the JavaFX scene for rendering this view.
+     * @return the JavaFX Scene
+     */
     public javafx.scene.Scene getScene() {
         return fxScene;
     }
 
+    /**
+     * Called when the "Bearbeiten" (Edit) button is clicked.
+     * Switches to the EditRoomScene.
+     */
     public void edit() {
         Main.openEditRoomScene(name);
     }
 
+    /**
+     * Sends request to server to join the current room.
+     */
     public void enter() {
         if (name != null) {
             networkManager.joinRoom(name);
         }
     }
 
+    /**
+     * Sends request to server to leave the current room.
+     */
     public void leave() {
         networkManager.leaveRoom();
     }
 
+    /**
+    * Sends request to start the game and transitions to game scene.
+    */
     public void start() {
         networkManager.startGame();
-        Main.changeScene(Main.scenes[8]);
+        Main.changeScene(Main.scenes[8]); // Go to game scene
     }
 
+    /**
+     * Returns to the lobby scene without making any changes.
+     */
     public void cancel() {
         Main.changeScene(Main.scenes[2]); // Lobby
     }
 
+    /**
+     * Called when this scene becomes active. Fetches updated room and chat data.
+     */
     public void retrieveData() {
         if (name != null && networkManager.isConnected()) {
             networkManager.getRoomDetails(name);
@@ -135,6 +186,10 @@ public class RoomInfoScene implements Scene {
         }
     }
 
+    /**
+     * Handles incoming server messages and updates room info or chat accordingly.
+     * @param message the message from the server.
+     */
     public void handleServerMessage(String message) {
         System.out.println("RoomInfoScene received message: " + message);
         Platform.runLater(() -> {
@@ -172,6 +227,10 @@ public class RoomInfoScene implements Scene {
         });
     }
 
+    /**
+     * Updates the player list in the room from a server message.
+     * @param parts message parts from server
+     */
     private void updatePlayerList(String[] parts) {
         playerList.getItems().clear();
         for (int i = 1; i < parts.length; i++) {
@@ -181,6 +240,10 @@ public class RoomInfoScene implements Scene {
         }
     }
 
+    /**
+     * Updates the chat area from chat log data received from the server.
+     * @param parts chatlog message parts
+     */
     private void updateChatFromServer(String[] parts) {
         chatArea.clear();
         for (int i = 1; i < parts.length; i++) {
@@ -188,6 +251,10 @@ public class RoomInfoScene implements Scene {
         }
     }
 
+    /**
+     * Generates error pop up.
+     * @param message displayed text on pop up.
+     */
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
         alert.showAndWait();

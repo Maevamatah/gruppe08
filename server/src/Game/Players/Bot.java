@@ -1,5 +1,6 @@
 package Game.Players;
 
+import Game.Card.Trick;
 import Game.Room;
 import Game.Card.Trick;
 
@@ -39,71 +40,41 @@ public class Bot extends Player {
                 return;
             }
 
-            String cardToPlay;
-            if (difficulty == 0) {
-                // Easy - random card
-                cardToPlay = hand.get(random.nextInt(hand.size()));
-            } else {
-                // Medium/Hard - some strategy
-                Trick currentTrick = room.getCurrentTrick();
-                if (currentTrick.getCards().isEmpty()) {
-                    // Lead with highest card
-                    cardToPlay = findHighestCard(hand);
-                } else {
-                    // Follow suit or play lowest card
-                    String ledSuit = currentTrick.getCards().get(0).substring(
-                            currentTrick.getCards().get(0).length() - 1);
-                    boolean hasLedSuit = hand.stream().anyMatch(
-                            c -> c.endsWith(ledSuit));
-
-                    if (hasLedSuit) {
-                        // Follow suit
-                        if (difficulty == 1) {
-                            // Medium - random card of suit
-                            List<String> suitedCards = hand.stream()
-                                    .filter(c -> c.endsWith(ledSuit))
-                                    .toList();
-                            cardToPlay = suitedCards.get(
-                                    random.nextInt(suitedCards.size()));
-                        } else {
-                            // Hard - try to win trick
-                            cardToPlay = tryToWinTrick(hand, ledSuit,
-                                    room.getTrumpSuit());
-                        }
-                    } else {
-                        // No suit - discard lowest card
-                        cardToPlay = findLowestCard(hand);
-                    }
-                }
-            }
-
-            // Play the selected card directly
+            String cardToPlay = chooseCardToPlay(hand);
             System.out.println("Bot " + getPlayerIndex() + " playing card: " + cardToPlay);
-            room.getCurrentTrick().addCard(getPlayerIndex(), cardToPlay);
-            hand.remove(cardToPlay);
-            
-            // Move to next player
-            room.setCurrentPlayerIndex((room.getCurrentPlayerIndex() + 1) % 3);
-            
-            // Check if trick is complete
-            if (room.getCurrentTrick().getCards().size() == 3) {
-                // Complete the trick
-                int winnerIndex = room.determineTrickWinner();
-                room.getScores()[winnerIndex]++;
-                room.setCurrentPlayerIndex(winnerIndex);
-                room.setCurrentTrick(new Trick());
-                room.setTricksPlayed(room.getTricksPlayed() + 1);
-                
-                System.out.println("Trick completed. Winner: " + winnerIndex + ", Tricks played: " + room.getTricksPlayed());
-                System.out.println("Next player will be: " + room.getCurrentPlayerIndex() + " (is bot: " + (room.getPlayers()[room.getCurrentPlayerIndex()] instanceof Bot) + ")");
-                
-                if (room.getTricksPlayed() == 9) {
-                    room.setGameState("finished");
-                    System.out.println("Game finished!");
-                }
-            }
+
+            // Play the card through the room's playCard method
+            room.playCard(getPlayerIndex(), cardToPlay);
+        }
+    }
+
+    public String chooseCardToPlay(List<String> hand) {
+        Trick currentTrick = room.getCurrentTrick();
+
+        if (currentTrick.getCards().isEmpty()) {
+            // Leading - play highest card
+            return findHighestCard(hand);
         } else {
-            System.out.println("Bot " + getPlayerIndex() + " cannot make move. Game state: " + room.getGameState());
+            // Following - must follow suit if possible
+            String ledSuit = currentTrick.getCards().get(0).substring(
+                    currentTrick.getCards().get(0).length() - 1);
+            List<String> suitedCards = hand.stream()
+                    .filter(c -> c.endsWith(ledSuit))
+                    .toList();
+
+            if (!suitedCards.isEmpty()) {
+                // Has cards of led suit
+                if (difficulty == 0) {
+                    // Easy - random card of suit
+                    return suitedCards.get(random.nextInt(suitedCards.size()));
+                } else {
+                    // Medium/Hard - try to win trick
+                    return tryToWinTrick(suitedCards, ledSuit, room.getTrumpSuit());
+                }
+            } else {
+                // No cards of led suit - discard lowest card
+                return findLowestCard(hand);
+            }
         }
     }
 

@@ -27,6 +27,10 @@ public class PlayerListScene implements Scene {
         this.players = FXCollections.observableArrayList();
         buildScene();
     }
+    /**
+     * Builds the UI layout including title, player list, and back button.
+     * This method is called during construction of the scene.
+     */
     private void buildScene() {
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(10));
@@ -64,6 +68,11 @@ public class PlayerListScene implements Scene {
         return this.players;
     }
 
+
+    /**
+     * Handles messages received from the server to update the player list.
+     * @param message the message from the server
+     */
     public void handleServerMessage(String message) {
         if (message.startsWith("playerList")) {
             String[] parts = message.split(";");

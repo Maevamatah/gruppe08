@@ -7,11 +7,20 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Handles user authentication and account management logic.
+ * Provides methods to register, login, logout and edit user data.
+ * User data is persisted in a local text file.
+ */
 public class LoginManager {
     private final List<User> users;
     private List<String> userFileLines;
     private static String userFile;
 
+    /**
+     * Constructs the LoginManager and loads users from the user file.
+     * Creates the file if it doesn't exist yet.
+     */
     public LoginManager() {
         users = new ArrayList<>();
         userFileLines = new ArrayList<>();
@@ -29,10 +38,21 @@ public class LoginManager {
         loadUsers();
     }
 
+    /**
+     * Returns a list of currently logged-in users.
+     * @return list of active users
+     */
     public List<User> getUsers() {
         return users;
     }
 
+    /**
+     * Attempts to log in a user with the given credentials.
+     *
+     * @param name username
+     * @param password plain-text password
+     * @return 1 if success, 0 if wrong password, -1 if user not found
+     */
    public int login(String name, String password) {
         for(String user : userFileLines) {
             String[] userAttr = user.split(" ");
@@ -48,6 +68,11 @@ public class LoginManager {
         return -1;
    }
 
+   /**
+     * Logs out a user and removes them from the active user list.
+     * @param name name of the user to logout
+     * @return true if successfully removed, false otherwise
+    */
    public boolean logout(String name) {
         for(User user : users) {
             if(user.getName().equals(name)) {
@@ -58,6 +83,14 @@ public class LoginManager {
         return false;
    }
 
+    /**
+     * Registers a new user with the given name and password.
+     * Prevents duplicate usernames.
+     *
+     * @param name username to register
+     * @param password plain-text password
+     * @return true if registration successful, false if username already exists
+     */
     public boolean register(String name, String password) {
         for(String user : userFileLines) {
             String[] userAtr = user.split(" ");
@@ -76,6 +109,15 @@ public class LoginManager {
         return true;
     }
 
+    /**
+     * Edits an existing user's credentials.
+     * Prevents renaming to an already existing username.
+     *
+     * @param name existing username
+     * @param newName new username
+     * @param newPassword new plain-text password
+     * @return true if update successful, false if new name already taken
+     */
     public boolean edit(String name, String newName, String newPassword) {
         for(String user : userFileLines) {
             String[] userAtr = user.split(" ");
@@ -103,6 +145,9 @@ public class LoginManager {
         return true;
     }
 
+    /**
+     * Loads users from the user data file into memory.
+     */
     public void loadUsers() {
         try {
             userFileLines = Files.readAllLines(Paths.get(userFile));
@@ -111,6 +156,9 @@ public class LoginManager {
         }
     }
 
+    /**
+     * Saves current user data (userFileLines) back to disk.
+     */
     public void saveUsers() {
         try {
             Files.write(Paths.get(userFile), userFileLines);

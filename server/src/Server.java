@@ -1126,7 +1126,7 @@ public class Server {
                             System.out.println("[" + clientAddress + "] Checking hand sizes:");
                             for (int i = 0; i < room.getPlayers().length; i++) {
                                 Player p = room.getPlayers()[i];
-                                if (p != null) {
+                                if (p != null && p.getUser() != null) {
                                     System.out.println("[" + clientAddress + "] Player " + i + " (" + p.getUser().getName() + "): " + p.getHand().size() + " cards");
                                     if (!p.getHand().isEmpty()) {
                                         allHandsEmpty = false;

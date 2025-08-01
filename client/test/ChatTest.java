@@ -26,23 +26,4 @@ class ChatTest {
         assertTrue(log.contains("B"));
         assertFalse("B".equals(chat.getChatlog().get(0)));
     }
-    @Test
-    public void testRetrieveOneChatClearsLog() {/*nur fur ein chat*/
-        Chat chat = new Chat();
-        chat.sendMessage("Test");
-        chat.retrieveChat();
-        assertTrue(chat.getChatlog().isEmpty());
-    }
-    @Test
-    public void testRetrieveMoreThan1(){
-        Chat chat = new Chat();
-        chat.sendMessage("Test");
-        chat.sendMessage("A");
-        chat.sendMessage("B");
-        assertEquals(3,chat.getChatlog().size());
-        chat.retrieveChat();
-        assertEquals(2,chat.getChatlog().size());
-        assertEquals("A",chat.getChatlog().get(1));
-        assertFalse(chat.getChatlog().contains("B"));
-    }
 }

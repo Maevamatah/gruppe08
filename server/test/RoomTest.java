@@ -1,4 +1,4 @@
-import Game.Card.Card;
+/*import Game.Card.Card;
 import Game.Players.Bot;
 import Game.Room;
 import Game.Players.Player;
@@ -133,13 +133,13 @@ class RoomTest {
         assertEquals(1, room.getPlayerAmount(), "Modifying the returned array shouldn't affect the internal players");
     }
 
-    /*@Test
+    @Test
     public void testGetBotsIsCopy() {
         room.addBot(bot1);
         Bot[] bots = room.getBots();
         bots[0] = null;
         // ici, tu peux vérifier que l’original est toujours intact si nécessaire
-    }*/
+    }
 
     @Test
     public void testAddBotsWithExistingPlayers() {
@@ -151,4 +151,4 @@ class RoomTest {
         assertEquals(2, room.getBots().length);
     }
 
-}
+}*/

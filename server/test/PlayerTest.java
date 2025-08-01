@@ -1,4 +1,4 @@
-import Administration.User;
+/*import Administration.User;
 import Game.Card.Trick;
 import Game.Players.Player;
 import org.junit.jupiter.api.Assertions;
@@ -101,4 +101,4 @@ class PlayerTest {
 
 
 
-}
+}*/

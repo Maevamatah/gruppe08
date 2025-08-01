@@ -118,7 +118,7 @@ public class Server {
 
         private void removePlayerFromRoom(Room room) {
             for (int i = 0; i < room.getPlayers().length; i++) {
-                if (room.getPlayers()[i] != null && room.getPlayers()[i].getUser().equals(user)) {
+                if (room.getPlayers()[i] != null && room.getPlayers()[i].getUser() != null && room.getPlayers()[i].getUser().equals(user)) {
                     room.getPlayers()[i] = null;
                     break;
                 }
@@ -147,8 +147,9 @@ public class Server {
         private void broadcastLobbyChat(String sender, String message) {
             String chatMessage = "chatlog;" + "[" + sender + "] " + message;
             for (ClientHandler client : connectedClients) {
-                client.sendMessage(chatMessage);
-
+                if (Server.lobby.getRoomOfUser(client.user) == null) {
+                    client.sendMessage(chatMessage);
+                }
             }
         }
         /**
@@ -178,7 +179,7 @@ public class Server {
             for (int i = 0; i < room.getPlayers().length; i++) {
                 Player player = room.getPlayers()[i];
                 System.out.println("[" + clientAddress + "] Player " + i + ": " + (player != null ? player.getUser().getName() : "null"));
-                if (player != null && player.getUser().equals(user)) {
+                if (player != null && player.getUser() != null && player.getUser().equals(user)) {
                     System.out.println("[" + clientAddress + "] Found user at index " + i);
                     return i;
                 }
@@ -194,7 +195,7 @@ public class Server {
          */
         private Player getPlayer(Room room, User user) {
             for (Player p : room.getPlayers()) {
-                if (p != null && p.getUser().equals(user)) {
+                if (p != null && p.getUser() != null && p.getUser().equals(user)) {
                     return p;
                 }
             }
@@ -290,7 +291,7 @@ public class Server {
             String trumpSuit = room.getTrumpSuit();
             String winningCard = cards.get(0);
             int winningPlayer = players.get(0);
-            for (int i = 1; i < 3; i++) {
+            for (int i = 1; i < cards.size(); i++) {
                 String card = cards.get(i);
                 if (isHigher(card, winningCard, ledSuit, trumpSuit)) {
                     winningCard = card;
@@ -576,18 +577,18 @@ public class Server {
             User user = cookieCheck(cookie);
             if (user == null) {
                 sendMessage("error;cookieNotFound");
-                return;
+            } else {
+                Room room = Server.lobby.getRoomOfUser(user);
+                if (room == null) {
+                    sendMessage("error;roomNotFound");
+                } else if (room.getPlayerAmount() > 1) {
+                    sendMessage("error;roomNotEmpty");
+                } else {
+                    System.out.println("[" + clientAddress + "] " + user.getName() + " deleting room: " + room.getName());
+                    Server.lobby.getRooms().remove(room);
+                    sendMessage("success;deleteRoom");
+                }
             }
-
-            Room room = Server.lobby.getRoomOfUser(user);
-            if (room == null) {
-                sendMessage("error;roomNotFound");
-                return;
-            }
-
-            System.out.println("[" + clientAddress + "] " + user.getName() + " deletes room: " + room.getName());
-            Server.lobby.deleteRoom(room);
-            sendMessage("success;deleteRoom");
         }
 
         /**
@@ -654,15 +655,17 @@ public class Server {
                         // If room is now full (3 total players including bots), start the game automatically
                         if (room.getPlayerAmount() == 3) {
                             System.out.println("[" + clientAddress + "] Room is full, starting game automatically");
-                            room.startGame();
-                            
-                            // Broadcast game started to all players
-                            for (ClientHandler client : connectedClients) {
-                                Room clientRoom = Server.lobby.getRoomOfUser(client.user);
-                                if (clientRoom != null && clientRoom.equals(room)) {
-                                    client.sendMessage("gameStarted");
-                                    sendInitialGameState(client, room);
+                            if (room.startGame()) {
+                                for (ClientHandler client : connectedClients) {
+                                    Room clientRoom = Server.lobby.getRoomOfUser(client.user);
+                                    if (clientRoom != null && clientRoom.equals(room)) {
+                                        client.sendMessage("gameStarted");
+                                        sendInitialGameState(client, room);
+                                    }
                                 }
+                                handleBotMoves(room);
+                            } else {
+                                System.out.println("[" + clientAddress + "] Failed to start game");
                             }
                         } else if (room.getGameState().equals("playing") || room.getGameState().equals("waiting_for_trump")) {
                             // If game is already in progress, send current state to the new player
@@ -781,7 +784,7 @@ public class Server {
                 } else {
                     System.out.println("[" + clientAddress + "] " + user.getName() + " leaving room: " + room.getName());
                     for (Player player : room.getPlayers()) {
-                        if (player != null && player.getUser().equals(user)) {
+                        if (player != null && player.getUser() != null && player.getUser().equals(user)) {
                             room.removePlayer(player);
                             room.getChat().addMessage("System", user.getName() + " left the room");
                             broadcastRoomChat(room, "System", user.getName() + " left the room");
@@ -969,6 +972,14 @@ public class Server {
                     if (room.startGame()) {
                         sendMessage("success;startGame");
                         System.out.println("[" + clientAddress + "] Game started successfully in room " + room.getName());
+                        for (ClientHandler client : connectedClients) {
+                            Room clientRoom = Server.lobby.getRoomOfUser(client.user);
+                            if (clientRoom != null && clientRoom.equals(room)) {
+                                client.sendMessage("gameStarted");
+                                sendInitialGameState(client, room);
+                            }
+                        }
+                        handleBotMoves(room);
                     } else {
                         sendMessage("error;gameStartFailed");
                     }
@@ -1004,6 +1015,7 @@ public class Server {
 
             sendMessage(builder.toString());
         }
+
         /**
          * Handles a request to set the trump suit for the current game.
          * Protocol: setTrump;{cookie};{suit}
@@ -1028,7 +1040,7 @@ public class Server {
                     sendMessage("error;notYourTurn");
                 } else {
                     String suit = requestAtr[2];
-                    if (!suit.equals("♠") && !suit.equals("♥") && !suit.equals("♦")) {
+                    if (!suit.equals("♠") && !suit.equals("♥") && !suit.equals("♦") && !suit.equals("♣")) {
                         sendMessage("error;invalidSuit");
                     } else {
                         room.setTrumpSuit(suit);
@@ -1142,6 +1154,7 @@ public class Server {
                                 }
                                 
                                 // Broadcast game over to all players in the room
+                                System.out.println("[" + clientAddress + "] Game over. Sending: " + msg); // Added logging
                                 for (ClientHandler client : connectedClients) {
                                     Room clientRoom = Server.lobby.getRoomOfUser(client.user);
                                     if (clientRoom != null && clientRoom.equals(room)) {
@@ -1150,55 +1163,37 @@ public class Server {
                                 }
                             }
                         }
-                        
-                        // Broadcast updated game state to all players in the room
-                        for (ClientHandler client : connectedClients) {
-                            Room clientRoom = Server.lobby.getRoomOfUser(client.user);
-                            if (clientRoom != null && clientRoom.equals(room)) {
-                                // Send game state
-                                StringBuilder msg = new StringBuilder("gameState");
-                                msg.append(";").append(room.getCurrentPlayerIndex());
-                                msg.append(";").append(room.getTrumpSuit() != null ? room.getTrumpSuit() : "null");
-                                msg.append(";").append(room.getDeck().size());
-                                for (int score : room.getScores()) {
-                                    msg.append(";").append(score);
-                                }
-                                List<String> trickCards = room.getCurrentTrick().getCards();
-                                for (int i = 0; i < 3; i++) {
-                                    msg.append(";").append(i < trickCards.size() ? trickCards.get(i) : "null");
-                                }
-                                for (Player p : room.getPlayers()) {
-                                    msg.append(";").append(p != null ? (p.getUser() != null ? p.getUser().getName() : "Bot") : "null");
-                                }
-                                client.sendMessage(msg.toString());
-                                
-                                // Send player hand to the specific player
-                                if (client.user != null && client.user.equals(user)) {
-                                    Player currentPlayer = getPlayer(room, user);
-                                    if (currentPlayer != null) {
-                                        StringBuilder handMsg = new StringBuilder("playerHand");
-                                        for (String handCard : currentPlayer.getHand()) {
-                                            handMsg.append(";").append(handCard);
-                                        }
-                                        client.sendMessage(handMsg.toString());
-                                        
-                                        // Check if this player's hand is empty
-                                        if (currentPlayer.getHand().isEmpty()) {
-                                            System.out.println("[" + clientAddress + "] Player " + user.getName() + " hand is empty");
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        
-                        // Handle bot moves if the next player is a bot
+
+                        broadcastGameState(room);
+                        sendUpdatedHand(player, user, room);
                         handleBotMoves(room);
-                        
                         sendMessage("success;playCard");
                     }
                 }
             }
         }
+
+        private boolean allHandsEmpty(Room room) {
+            for (Player p : room.getPlayers()) {
+                if (p != null && !p.getHand().isEmpty()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private void sendUpdatedHand(Player player, User user, Room room) {
+            for (ClientHandler client : connectedClients) {
+                if (client.user != null && client.user.equals(user)) {
+                    StringBuilder handMsg = new StringBuilder("playerHand");
+                    for (String handCard : player.getHand()) {
+                        handMsg.append(";").append(handCard);
+                    }
+                    client.sendMessage(handMsg.toString());
+                }
+            }
+        }
+
         /**
          * Handles a request to get the full current game state.
          * Protocol: getGameState;{cookie}
@@ -1229,9 +1224,9 @@ public class Server {
                     for (int i = 0; i < 3; i++) {
                         msg.append(";").append(i < trickCards.size() ? trickCards.get(i) : "null");
                     }
-                                for (Player p : room.getPlayers()) {
-                msg.append(";").append(p != null ? (p.getUser() != null ? p.getUser().getName() : "Bot") : "null");
-            }
+                    for (Player p : room.getPlayers()) {
+                        msg.append(";").append(p != null ? (p.getUser() != null ? p.getUser().getName() : "Bot") : "null");
+                    }
                     sendMessage(msg.toString());
                 }
             }
@@ -1426,6 +1421,29 @@ public class Server {
                         sendMessage("error;playerNotFound");
                         System.out.println("[" + clientAddress + "] Player not found in room");
                     }
+                }
+            }
+        }
+
+        private void broadcastGameState(Room room) {
+            StringBuilder msg = new StringBuilder("gameState");
+            msg.append(";").append(room.getCurrentPlayerIndex());
+            msg.append(";").append(room.getTrumpSuit() != null ? room.getTrumpSuit() : "null");
+            msg.append(";").append(room.getDeck().size());
+            for (int score : room.getScores()) {
+                msg.append(";").append(score);
+            }
+            List<String> trickCards = room.getCurrentTrick().getCards();
+            for (int i = 0; i < 3; i++) {
+                msg.append(";").append(i < trickCards.size() ? trickCards.get(i) : "null");
+            }
+            for (Player p : room.getPlayers()) {
+                msg.append(";").append(p != null ? (p.getUser() != null ? p.getUser().getName() : "Bot") : "null");
+            }
+            for (ClientHandler client : connectedClients) {
+                Room clientRoom = Server.lobby.getRoomOfUser(client.user);
+                if (clientRoom != null && clientRoom.equals(room)) {
+                    client.sendMessage(msg.toString());
                 }
             }
         }

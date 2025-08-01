@@ -33,7 +33,7 @@ public class Room {
         this.tricksPlayed = 0;
     }
 
-    public boolean startGame() {
+    public synchronized boolean startGame() {
         if (getPlayerAmount() < 3) return false;
 
         // Initialize deck
@@ -72,7 +72,7 @@ public class Room {
         return true;
     }
 
-    public void playCard(int playerIndex, String card) {
+    public synchronized void playCard(int playerIndex, String card) {
         if (playerIndex < 0 || playerIndex >= players.length ||
                 players[playerIndex] == null) return;
 
@@ -91,7 +91,7 @@ public class Room {
     }
 
     // Method to handle bot moves
-    public void handleBotMove() {
+    public synchronized void handleBotMove() {
         if (currentPlayerIndex < 0 || currentPlayerIndex >= players.length) return;
         
         Player currentPlayer = players[currentPlayerIndex];
@@ -102,17 +102,22 @@ public class Room {
     }
 
     // Check if current player is a bot
-    public boolean isCurrentPlayerBot() {
+    public synchronized boolean isCurrentPlayerBot() {
         if (currentPlayerIndex < 0 || currentPlayerIndex >= players.length) return false;
         return players[currentPlayerIndex] instanceof Bot;
     }
 
-    private void completeTrick() {
+    private synchronized void completeTrick() {
         int winnerIndex = determineTrickWinner();
         scores[winnerIndex]++;
         currentPlayerIndex = winnerIndex;
         currentTrick = new Trick();
         tricksPlayed++;
+
+        System.out.println("Trick completed. Tricks played: " + tricksPlayed +
+                ", Player 0 hand: " + (players[0] != null ? players[0].getHand().size() : 0) +
+                ", Bot 1 hand: " + (players[1] != null ? players[1].getHand().size() : 0) +
+                ", Bot 2 hand: " + (players[2] != null ? players[2].getHand().size() : 0));
 
         if (tricksPlayed == 9) {
             gameState = "finished";
@@ -120,7 +125,7 @@ public class Room {
         }
     }
 
-    public int determineTrickWinner() {
+    public synchronized int determineTrickWinner() {
         List<String> cards = currentTrick.getCards();
         List<Integer> players = currentTrick.getPlayerIndices();
         String ledSuit = cards.get(0).substring(cards.get(0).length() - 1);
@@ -172,7 +177,7 @@ public class Room {
     }
 
     // Getters and setters
-    public int getPlayerAmount() {
+    public synchronized int getPlayerAmount() {
         int amount = 0;
         for (Player player : players) {
             if (player != null) amount++;
@@ -181,7 +186,7 @@ public class Room {
     }
 
     // Get count of human players only (excluding bots)
-    public int getHumanPlayerAmount() {
+    public synchronized int getHumanPlayerAmount() {
         int amount = 0;
         for (Player player : players) {
             if (player != null && player.getUser() != null) {
@@ -191,7 +196,7 @@ public class Room {
         return amount;
     }
 
-    public boolean removePlayer(Player player) {
+    public synchronized boolean removePlayer(Player player) {
         for (int i = 0; i < players.length; i++) {
             if (players[i] != null && players[i].getUser() != null && 
                 players[i].getUser().getName().equals(player.getUser().getName())) {
@@ -202,7 +207,7 @@ public class Room {
         return false;
     }
 
-    public boolean removePlayerByName(String name) {
+    public synchronized boolean removePlayerByName(String name) {
         for (int i = 0; i < players.length; i++) {
             Player p = players[i];
             if (p != null) {
@@ -218,7 +223,7 @@ public class Room {
         return false;
     }
 
-    public boolean addPlayer(Player player) {
+    public synchronized boolean addPlayer(Player player) {
         for (int i = 0; i < players.length; i++) {
             if (players[i] == null) {
                 players[i] = player;
@@ -243,7 +248,7 @@ public class Room {
     }
 
     // Method to add bot with difficulty
-    public boolean addBot(int difficulty) {
+    public synchronized boolean addBot(int difficulty) {
         for (int i = 0; i < players.length; i++) {
             if (players[i] == null) {
                 Bot bot = new Bot(this, difficulty);
@@ -255,7 +260,7 @@ public class Room {
     }
 
     // Get player names including bots
-    public String[] getPlayerNames() {
+    public synchronized String[] getPlayerNames() {
         String[] names = new String[players.length];
         for (int i = 0; i < players.length; i++) {
             if (players[i] == null) {
@@ -270,24 +275,24 @@ public class Room {
     }
 
     // Standard getters and setters for all fields...
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public Player[] getPlayers() { return players; }
-    public void setPlayers(Player[] players) { this.players = players; }
-    public Trick getCurrentTrick() { return currentTrick; }
-    public void setCurrentTrick(Trick currentTrick) { this.currentTrick = currentTrick; }
-    public Chat getChat() { return chat; }
-    public void setChat(Chat chat) { this.chat = chat; }
-    public List<String> getDeck() { return deck; }
-    public void setDeck(List<String> deck) { this.deck = deck; }
-    public String getTrumpSuit() { return trumpSuit; }
-    public void setTrumpSuit(String trumpSuit) { this.trumpSuit = trumpSuit; }
-    public int getCurrentPlayerIndex() { return currentPlayerIndex; }
-    public void setCurrentPlayerIndex(int currentPlayerIndex) { this.currentPlayerIndex = currentPlayerIndex; }
-    public int[] getScores() { return scores; }
-    public void setScores(int[] scores) { this.scores = scores; }
-    public String getGameState() { return gameState; }
-    public void setGameState(String gameState) { this.gameState = gameState; }
-    public int getTricksPlayed() { return tricksPlayed; }
-    public void setTricksPlayed(int tricksPlayed) { this.tricksPlayed = tricksPlayed; }
+    public synchronized String getName() { return name; }
+    public synchronized void setName(String name) { this.name = name; }
+    public synchronized Player[] getPlayers() { return players; }
+    public synchronized void setPlayers(Player[] players) { this.players = players; }
+    public synchronized Trick getCurrentTrick() { return currentTrick; }
+    public synchronized void setCurrentTrick(Trick currentTrick) { this.currentTrick = currentTrick; }
+    public synchronized Chat getChat() { return chat; }
+    public synchronized void setChat(Chat chat) { this.chat = chat; }
+    public synchronized List<String> getDeck() { return deck; }
+    public synchronized void setDeck(List<String> deck) { this.deck = deck; }
+    public synchronized String getTrumpSuit() { return trumpSuit; }
+    public synchronized void setTrumpSuit(String trumpSuit) { this.trumpSuit = trumpSuit; }
+    public synchronized int getCurrentPlayerIndex() { return currentPlayerIndex; }
+    public synchronized void setCurrentPlayerIndex(int currentPlayerIndex) { this.currentPlayerIndex = currentPlayerIndex; }
+    public synchronized int[] getScores() { return scores; }
+    public synchronized void setScores(int[] scores) { this.scores = scores; }
+    public synchronized String getGameState() { return gameState; }
+    public synchronized void setGameState(String gameState) { this.gameState = gameState; }
+    public synchronized int getTricksPlayed() { return tricksPlayed; }
+    public synchronized void setTricksPlayed(int tricksPlayed) { this.tricksPlayed = tricksPlayed; }
 }

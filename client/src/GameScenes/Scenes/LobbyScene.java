@@ -52,7 +52,8 @@ public class LobbyScene implements Scene {
         chatInput.setOnAction(e -> {
             String message = chatInput.getText().trim();
             if (!message.isEmpty()) {
-                Main.networkManager.sendChatMessage(message);
+                networkManager.sendChatMessage(message);
+                updateChatDisplay();
                 chatInput.clear();
             }
         });

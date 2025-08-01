@@ -52,20 +52,21 @@ public class EditRoomScene implements Scene {
         Button removePlayerBtn = new Button("Spieler entfernen");
         removePlayerBtn.setOnAction(e -> {
             String selected = playerList.getSelectionModel().getSelectedItem();
-            if (selected != null) {
+            if (selected != null && !selected.startsWith("Bot")) {
                 playerList.getItems().remove(selected);
                 networkManager.sendMessage("removePlayer;" + networkManager.getCookie() + ";" + selected);
             }
         });
 
+        // Bot hinzufügen
         Button addBotBtn = new Button("Bot hinzufügen");
         addBotBtn.setOnAction(e -> {
             if (!playerList.getItems().contains("Bot Nr. 1")) {
                 playerList.getItems().add("Bot Nr. 1");
-                networkManager.addBot(1);
+                networkManager.addBot(1); // Default medium difficulty
             } else if (!playerList.getItems().contains("Bot Nr. 2")) {
                 playerList.getItems().add("Bot Nr. 2");
-                networkManager.addBot(1);
+                networkManager.addBot(1); // Default medium difficulty
             }
         });
 
